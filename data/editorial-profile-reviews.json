@@ -1,5 +1,40 @@
 {
   "profiles": {
+    "/groomers/saskatchewan/regina/hair-of-the-dog-by-syd-regina-sk-f06650ce/": {
+      "reviewedAt": "2026-11-26",
+      "sourcePages": [
+        "https://book.squareup.com/appointments/g17jmprb17cmxz/location/LSAEDA4RKB355/services",
+        "https://www.aloha-k9.com/grooming-services-full-1"
+      ],
+      "lead": "Hair of the Dog by Syd offers one-on-one dog grooming in a room at Aloha K9’s Regina facility, at Unit 200, 641 Solomon Crescent. Book directly with Syd through Square. The booking menu distinguishes a bath and brush for short coats, a bath and tidy with optional light scissor work, and a bath with a full haircut. Choose the service based on your dog’s coat and how much trimming you want.",
+      "summary": "The short-coat bath includes drying, brushing, ear cleaning and a nail trim. The tidy is suited to dogs that need a thorough brush-out and some shaping. The full haircut is the package to discuss if you want length removed across the body. Mention matting, a heavy undercoat, or a breed-specific finish when asking for a quote, since the booking menu flags those as factors that can change the price.",
+      "facts": [
+        {
+          "label": "Shared salon, separate booking",
+          "value": "The appointment address is Unit 200 at Aloha K9. Aloha K9 directs grooming clients to book with Syd through the separate Square page. Use that link to check openings and confirm your arrival time.",
+          "sourceUrl": "https://www.aloha-k9.com/grooming-services-full-1"
+        },
+        {
+          "label": "Deshedding as an add-on",
+          "value": "Square lists deshedding as an add-on to a groom. For a dog with a heavy undercoat, ask what brushing the base package includes and whether the add-on is needed.",
+          "sourceUrl": "https://book.squareup.com/appointments/g17jmprb17cmxz/location/LSAEDA4RKB355/services"
+        },
+        {
+          "label": "Size, coat and price",
+          "value": "The booking menu lists starting rates and flags hourly pricing for poodles, doodles, giant or large breeds and specialty styles. Ask for an estimate that accounts for coat condition and the finish you want.",
+          "sourceUrl": "https://book.squareup.com/appointments/g17jmprb17cmxz/location/LSAEDA4RKB355/services"
+        },
+        {
+          "label": "One dog at a time",
+          "value": "Aloha K9 describes the grooming room as a quiet space used for one dog at a time. Mention if your dog is nervous around grooming tools or has difficulty standing so you can discuss the visit with Syd.",
+          "sourceUrl": "https://www.aloha-k9.com/grooming-services-full-1"
+        }
+      ],
+      "convenience": [
+        "One-on-one appointments"
+      ],
+      "pricingAvailable": true
+    },
     "/groomers/saskatchewan/saskatoon/tlc-grooming-saskatoon-sk-6c70cb7b/": {
       "reviewedAt": "2026-07-28",
       "sourcePages": [

@@ -1,6 +1,36 @@
 {
   "listings": [
     {
+      "id": "hair-of-the-dog-by-syd-regina",
+      "title": "Hair of the Dog by Syd",
+      "category": "Dog groomer",
+      "address": "641 Solomon Crescent, Unit 200, Regina, SK S4N 4N7, Canada",
+      "street": "641 Solomon Crescent, Unit 200",
+      "postalCode": "S4N 4N7",
+      "city": "Regina",
+      "provinceCode": "SK",
+      "email": "hairofthedogcan23@gmail.com",
+      "website": "https://book.squareup.com/appointments/g17jmprb17cmxz/location/LSAEDA4RKB355/services",
+      "websiteLabel": "Square booking page",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=641%20Solomon%20Crescent%20Unit%20200%2C%20Regina%2C%20SK%20S4N%204N7",
+      "lat": 50.4682274,
+      "lng": -104.5545642,
+      "services": [
+        "Bath and brush",
+        "Bath and tidy",
+        "Full haircut",
+        "Deshedding",
+        "Nail trimming",
+        "Ear cleaning"
+      ],
+      "bookingLinks": [
+        {
+          "name": "Book grooming with Syd",
+          "url": "https://book.squareup.com/appointments/g17jmprb17cmxz/location/LSAEDA4RKB355/services"
+        }
+      ]
+    },
+    {
       "id": "kindred-paws-dog-grooming-port-colborne",
       "title": "Kindred Paws Dog Grooming",
       "category": "Home-based dog groomer",
