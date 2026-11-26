@@ -322,6 +322,51 @@
         "Selected drop-in maintenance services, 9 AM to 4 PM"
       ],
       "pricingAvailable": true
+    },
+    "/groomers/ontario/vaughan/pawparazzi-dog-grooming-and-spa-vaughan-on-88c2a1cb/": {
+      "reviewedAt": "2026-11-26",
+      "sourcePages": [
+        "https://pawparazzi.ca/",
+        "https://pawparazzi.ca/contact/",
+        "https://pawparazzi.ca/service-price-list/",
+        "https://pawparazzi.ca/pomeranian-double-coat-grooming-vaughan/",
+        "https://pawparazzi.ca/about/"
+      ],
+      "lead": "Pawparazzi Dog Grooming and Spa is a family-owned, cage-free salon that grooms dogs at its Vaughan location and serves families from Vaughan, Woodbridge and Maple. Its menu includes Bath & Brush, Bath & Tidy and Full Deluxe Groom, with dematting and a Nagayu CO₂ spa treatment available. The salon uses scissors to shape double coats. Ask for a quote based on your dog’s size, coat condition and any additional services.",
+      "summary": "Bath & Brush covers washing, drying and brushing. Bath & Tidy adds trimming around the face, paw pads and sanitary areas. Full Deluxe Groom includes a full-body haircut where suitable for the coat. The salon directs dogs with matted coats to Full Deluxe Groom. When requesting a quote, describe any tangles and ask which coat work the price includes.",
+      "facts": [
+        {
+          "label": "Salon and service area",
+          "value": "The salon describes itself as cage-free and dog-only. It serves Vaughan, Woodbridge and Maple from its Vaughan location.",
+          "sourceUrl": "https://pawparazzi.ca/"
+        },
+        {
+          "label": "Contact and hours",
+          "value": "The official contact page confirms Unit 5, 125 Hawkview Blvd in Vaughan, (416) 948-7040, Monday through Saturday from 9 a.m. to 6 p.m., and Sunday closure.",
+          "sourceUrl": "https://pawparazzi.ca/contact/"
+        },
+        {
+          "label": "Scissor-only double-coat grooming",
+          "value": "Pawparazzi says it uses scissors to shape the coats of Pomeranians and other double-coated breeds. Ask how deshedding fits into your dog’s groom.",
+          "sourceUrl": "https://pawparazzi.ca/pomeranian-double-coat-grooming-vaughan/"
+        },
+        {
+          "label": "Published starting prices in CAD",
+          "value": "For extra-small dogs, Bath & Brush starts at $40, Bath & Tidy at $65 and Full Deluxe Groom at $85, all plus tax. The salon publishes rates by size and says coat condition and extra work may affect the quote.",
+          "sourceUrl": "https://pawparazzi.ca/service-price-list/"
+        },
+        {
+          "label": "Dematting and spa add-ons",
+          "value": "The salon lists dematting at $8 per 10 minutes and the Nagayu CO₂ spa add-on at $15–$25, both in CAD plus tax. Check the salon’s current price list before booking.",
+          "sourceUrl": "https://pawparazzi.ca/service-price-list/"
+        },
+        {
+          "label": "Awards reported by the salon",
+          "value": "Pawparazzi reports receiving Quality Business Awards in 2024 and 2026.",
+          "sourceUrl": "https://pawparazzi.ca/about/"
+        }
+      ],
+      "pricingAvailable": true
     }
   }
 }
