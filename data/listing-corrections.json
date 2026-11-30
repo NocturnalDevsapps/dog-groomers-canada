@@ -2,9 +2,11 @@
   "listings": [
     {
       "url": "/groomers/ontario/vaughan/pawparazzi-dog-grooming-and-spa-vaughan-on-88c2a1cb/",
-      "note": "Customer contact email verified against https://pawparazzi.ca/contact/ on November 26, 2026.",
+      "note": "Customer contact email verified against https://pawparazzi.ca/contact/ on November 26, 2026. Removed the imported Puppy groom service following the November 30, 2026 correction email: puppies use regular packages, not a separate puppy service. Regular packages corroborated against https://pawparazzi.ca/service-price-list/.",
       "fields": {
-        "email": "grooming@pawparazzi.ca"
+        "email": "grooming@pawparazzi.ca",
+        "services": ["Bath", "Haircut / styling"],
+        "serviceText": "Bath; Haircut / styling"
       }
     },
     {
