@@ -365,7 +365,8 @@
         "https://pawparazzi.ca/contact/",
         "https://pawparazzi.ca/service-price-list/",
         "https://pawparazzi.ca/pomeranian-double-coat-grooming-vaughan/",
-        "https://pawparazzi.ca/about/"
+        "https://pawparazzi.ca/about/",
+        "https://pawparazzi.ca/dog-grooming-services/"
       ],
       "lead": "Pawparazzi Dog Grooming and Spa is a family-owned, cage-free salon that grooms dogs at its Vaughan location and serves families from Vaughan, Woodbridge and Maple. Its menu includes Bath & Brush, Bath & Tidy and Full Deluxe Groom, with dematting and a Nagayu CO₂ spa treatment available. The salon uses scissors to shape double coats. Ask for a quote based on your dog’s size, coat condition and any additional services.",
       "summary": "Bath & Brush covers washing, drying and brushing. Bath & Tidy adds trimming around the face, paw pads and sanitary areas. Full Deluxe Groom includes a full-body haircut where suitable for the coat. The salon directs dogs with matted coats to Full Deluxe Groom. When requesting a quote, describe any tangles and ask which coat work the price includes.",
@@ -399,9 +400,19 @@
           "label": "Awards reported by the salon",
           "value": "Pawparazzi reports receiving Quality Business Awards in 2024 and 2026.",
           "sourceUrl": "https://pawparazzi.ca/about/"
+        },
+        {
+          "label": "Styling options",
+          "value": "The services page checked on November 29, 2026 lists Asian Fusion, creative styling and breed-specific cuts. Discuss the desired finish and whether it suits your dog’s coat when booking.",
+          "sourceUrl": "https://pawparazzi.ca/dog-grooming-services/"
         }
       ],
-      "pricingAvailable": true
+      "pricingAvailable": true,
+      "services": [
+        "Asian Fusion styling",
+        "Creative styling",
+        "Breed-specific cuts"
+      ]
     }
   }
 }
