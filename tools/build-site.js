@@ -385,7 +385,8 @@ function loadListings(file) {
       clean(get("kgmid")) ||
       `${title}-${address}-${rowNumber}`;
     const listing = {
-      id: shortHash(idSeed),
+      // Privacy-sanitized imports retain their established route without a public map ID.
+      id: /^directory:[a-f0-9]{8}$/.test(idSeed) ? idSeed.slice("directory:".length) : shortHash(idSeed),
       sourceIds: [get("cid"), get("fid"), get("kgmid"), get("placeId")].map(clean).filter(Boolean),
       title,
       category,

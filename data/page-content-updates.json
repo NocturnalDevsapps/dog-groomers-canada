@@ -254,5 +254,9 @@
   "/provinces/british-columbia/victoria/": {
     "date": "2026-11-10",
     "note": "Corrected Jurassic Bark city classification from Victoria to Langford without adding a duplicate business."
+  },
+  "/groomers/ontario/nepean/happypetscanada-nepean-on-4e00891b/": {
+    "date": "2026-12-01",
+    "note": "Replaced the home address with the requested locality and removed precise map location data at the business’s request."
   }
 }

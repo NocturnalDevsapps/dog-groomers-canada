@@ -5,7 +5,10 @@
       "note": "Customer contact email verified against https://pawparazzi.ca/contact/ on November 26, 2026. Removed the imported Puppy groom service following the November 30, 2026 correction email: puppies use regular packages, not a separate puppy service. Regular packages corroborated against https://pawparazzi.ca/service-price-list/.",
       "fields": {
         "email": "grooming@pawparazzi.ca",
-        "services": ["Bath", "Haircut / styling"],
+        "services": [
+          "Bath",
+          "Haircut / styling"
+        ],
         "serviceText": "Bath; Haircut / styling"
       }
     },
@@ -433,6 +436,19 @@
             "hours": "7 AM to 7 PM (closed statutory holidays)"
           }
         ]
+      }
+    },
+    {
+      "url": "/groomers/ontario/nepean/happypetscanada-nepean-on-4e00891b/",
+      "note": "Privacy correction requested by the business on December 1, 2026. Publish only Barrhaven, Ottawa, ON; suppress the home address, postal code, precise coordinates and map links. Locality, owner and existing phone corroborated at https://happypetses.ca/. Preserve the existing profile URL and Nepean browse placement. The imported source uses a directory-only ID to preserve the URL without publishing a map identifier.",
+      "fields": {
+        "address": "Barrhaven, Ottawa, ON",
+        "street": "",
+        "postalCode": "",
+        "mapsUrl": "",
+        "lat": null,
+        "lng": null,
+        "convenienceText": "Barrhaven, Ottawa, ON"
       }
     }
   ]
