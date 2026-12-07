@@ -6,13 +6,32 @@
       "city": "Regina",
       "excludedAt": "2026-10-05",
       "reason": "Business requested entire listing removal; pet retailer that does not provide grooming services.",
-      "listingIds": ["cb35cd80"],
-      "routes": ["/groomers/saskatchewan/regina/house-of-paws-pet-boutique-regina-sk-cb35cd80/"],
-      "sourceIds": ["2846100966385432493", "0x531ea13a595c12d1:0x277f61bfe84cb7ad", "/g/11h77lw85z", "ChIJ0RJcWTqhHlMRrbdM6L9hfyc"],
-      "websiteHosts": ["houseofpawsboutique.com"],
-      "phones": ["3065377297"],
-      "nameAliases": ["House of Paws Pet Boutique", "House of Paws Pet Boutique Inc", "House of Paws"],
-      "cityAliases": ["Regina"]
+      "listingIds": [
+        "cb35cd80"
+      ],
+      "routes": [
+        "/groomers/saskatchewan/regina/house-of-paws-pet-boutique-regina-sk-cb35cd80/"
+      ],
+      "sourceIds": [
+        "2846100966385432493",
+        "0x531ea13a595c12d1:0x277f61bfe84cb7ad",
+        "/g/11h77lw85z",
+        "ChIJ0RJcWTqhHlMRrbdM6L9hfyc"
+      ],
+      "websiteHosts": [
+        "houseofpawsboutique.com"
+      ],
+      "phones": [
+        "3065377297"
+      ],
+      "nameAliases": [
+        "House of Paws Pet Boutique",
+        "House of Paws Pet Boutique Inc",
+        "House of Paws"
+      ],
+      "cityAliases": [
+        "Regina"
+      ]
     },
     {
       "name": "Pooch Palace",
@@ -39,6 +58,36 @@
       ],
       "nameAliases": [],
       "cityAliases": []
+    },
+    {
+      "name": "Heather's Country Clips - Small Dog Grooming",
+      "city": "Port Rowan",
+      "excludedAt": "2026-12-07",
+      "reason": "Verified permanently closed in Google Maps at the matching place ID, street address and phone on December 7, 2026.",
+      "listingIds": [
+        "a146721d"
+      ],
+      "routes": [
+        "/groomers/ontario/port-rowan/heather-s-country-clips-small-dog-grooming-port-rowan-on-a146721d/"
+      ],
+      "sourceIds": [
+        "4865667352275319598",
+        "0x882dc7b40c990213:0x438652ad6f95fb2e",
+        "ChIJEwKZDLTHLYgRLvuVb61ShkM"
+      ],
+      "websiteHosts": [],
+      "phones": [],
+      "nameAliases": [
+        "Heather's Country Clips - Small Dog Grooming",
+        "Heather's Country Clips"
+      ],
+      "cityAliases": [
+        "Port Rowan"
+      ],
+      "closureNotice": {
+        "cityRoute": "/provinces/ontario/port-rowan/",
+        "provinceRoute": "/provinces/ontario/"
+      }
     }
   ]
 }

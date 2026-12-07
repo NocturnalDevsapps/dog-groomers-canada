@@ -319,6 +319,7 @@ function main() {
   writeCityPages(context);
   writeListingPages(context);
   writeListingRedirects(context.listingRedirects);
+  writeClosedListingNotices(context, exclusions);
   writeServicePages(context);
   writeCostPages(context);
   writeGuidePages(context);
@@ -1610,6 +1611,34 @@ function writeListingRedirects(redirects) {
 </html>`;
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, cleanGeneratedHtml(html));
+  }
+}
+
+function writeClosedListingNotices(context, exclusions) {
+  const activeCities = new Set(context.cities.map((city) => city.url));
+  const activeProvinces = new Set(context.provinces.map((province) => province.url));
+  const options = { noSitemap: true, robotsContent: "noindex,follow" };
+  for (const entry of exclusions.filter((item) => item.closureNotice)) {
+    const { cityRoute, provinceRoute } = entry.closureNotice;
+    if (!/^\/provinces\/[a-z-]+\/[a-z-]+\/$/.test(cityRoute) || !activeProvinces.has(provinceRoute)) {
+      throw new Error("Invalid closed listing notice routes");
+    }
+    const activeCity = activeCities.has(cityRoute);
+    const alternatives = activeCity ? cityRoute : provinceRoute;
+    for (const route of entry.routes) {
+      if (!/^\/groomers\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(route)) {
+        throw new Error("Invalid individual closed listing route");
+      }
+      writePage(context, route, `${entry.name} | Permanently closed`,
+        `${entry.name} in ${entry.city} is permanently closed.`,
+        `<section class="page-intro"><div class="wrap"><h1>${esc(entry.name)}</h1><p>This groomer in ${esc(entry.city)} is permanently closed.</p><p><a href="${escAttr(alternatives)}">Browse other dog groomers</a></p></div></section>`,
+        null, options);
+    }
+    if (!activeCity) {
+      writePage(context, cityRoute, `Dog grooming in ${entry.city}`, `Browse alternatives to ${entry.city}.`,
+        `<section class="page-intro"><div class="wrap"><h1>Dog grooming in ${esc(entry.city)}</h1><p>We have no active listings for this town right now.</p><p><a href="${escAttr(provinceRoute)}">Browse other dog groomers in Ontario</a></p></div></section>`,
+        null, options);
+    }
   }
 }
 
