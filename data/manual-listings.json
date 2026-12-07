@@ -563,7 +563,7 @@
       "updatedAt": "2026-12-07",
       "id": "kings-cat-grooming-mobile-flin-flon",
       "title": "Kings Cat Grooming",
-      "category": "Mobile dog and cat groomer",
+      "category": "Mobile dog groomer",
       "city": "Flin Flon",
       "province": "Manitoba",
       "provinceCode": "MB",
@@ -577,10 +577,9 @@
       ],
       "websiteCrawlStatus": "public_sources_verified",
       "websiteCrawlSource": "https://flinflononline.com/local-news/926961",
-      "description": "Despite the name, Kings Cat Grooming offers mobile grooming for both dogs and cats in Flin Flon. In a local opening interview, the operators described coming to customers in an equipped grooming van, so this is not a walk-in salon. Call or email to ask whether your address is covered, what grooming options suit your dog, and what access the van needs. Ask for an up-to-date quote and available dates before booking; no fixed salon hours or storefront address are listed here.",
+      "description": "Kings Cat Grooming provides mobile dog grooming in Flin Flon, Manitoba. The operators describe coming to customers in an equipped grooming van rather than taking walk-ins at a salon. When you call or email, ask if they cover your address, describe your dog’s coat and the grooming you need, and ask what space the van needs. Confirm the services available for your dog, the quote, and the appointment time before booking.",
       "services": [
-        "Mobile dog grooming",
-        "Mobile cat grooming"
+        "Mobile dog grooming"
       ],
       "convenienceText": "Mobile van by appointment; call or email to confirm route coverage and whether the service fits your dog."
     },
