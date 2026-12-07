@@ -80,8 +80,8 @@
     "note": "Clarified service categories and what owners should confirm with a groomer."
   },
   "/provinces/ontario/toronto/": {
-    "date": "2026-09-21",
-    "note": "Added comparison of official service and appointment information with sources."
+    "date": "2026-12-07",
+    "note": "Corrected Sunny Paws Grooming’s studio address and directions using the salon’s official contact page."
   },
   "/groomers/ontario/toronto/fur-bar-toronto-on-b7dbdcf3/": {
     "date": "2026-09-21",
@@ -258,5 +258,9 @@
   "/groomers/ontario/nepean/happypetscanada-nepean-on-4e00891b/": {
     "date": "2026-12-01",
     "note": "Replaced the home address with the requested locality and removed precise map location data at the business’s request."
+  },
+  "/groomers/ontario/toronto/sunny-paws-grooming-toronto-on-f886967d/": {
+    "date": "2026-12-07",
+    "note": "Corrected Sunny Paws Grooming’s studio address and directions using the salon’s official contact page."
   }
 }

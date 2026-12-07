@@ -450,6 +450,18 @@
         "lng": null,
         "convenienceText": "Barrhaven, Ottawa, ON"
       }
+    },
+    {
+      "url": "/groomers/ontario/toronto/sunny-paws-grooming-toronto-on-f886967d/",
+      "note": "Studio address confirmed on December 7, 2026 at https://www.sunnypawsgrooming.com/contact-location. Use address-specific directions and omit stale precise coordinates.",
+      "fields": {
+        "address": "163 Sterling Rd, Studio 113, Toronto, ON M6R 2B2, Canada",
+        "street": "163 Sterling Rd, Studio 113",
+        "postalCode": "M6R 2B2",
+        "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sunny%20Paws%20Grooming%2C%20163%20Sterling%20Rd%2C%20Studio%20113%2C%20Toronto%2C%20ON%20M6R%202B2%2C%20Canada",
+        "lat": null,
+        "lng": null
+      }
     }
   ]
 }
