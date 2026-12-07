@@ -531,6 +531,93 @@
       "websiteLabel": "Facebook page",
       "websiteCrawlStatus": "public_sources_verified",
       "websiteCrawlSource": "https://www.apga.ca/novascotiagroomers"
+    },
+    {
+      "countryCode": "CA",
+      "updatedAt": "2026-12-07",
+      "id": "leeahs-pet-grooming-carleton-place-beckwith",
+      "title": "Leeah’s Pet Grooming",
+      "category": "Dog groomer",
+      "city": "Carleton Place",
+      "province": "Ontario",
+      "provinceCode": "ON",
+      "phone": "+1 613-662-8186",
+      "phoneRaw": "+16136628186",
+      "website": "https://www.facebook.com/735059756351696",
+      "websiteLabel": "Facebook page",
+      "websiteCrawlStatus": "public_sources_verified",
+      "websiteCrawlSource": "https://www.voofla.com/CA/Carleton-Place/735059756351696/Leeahs%27-Pet-Grooming",
+      "description": "Leeah’s Pet Grooming takes appointments at 1619 Beckwith 9th Line in the Carleton Place area. Leeah announced the move to this salon and describes the space as cage-free. Call or text Leeah directly to discuss your dog’s coat, the kind of cut you want, and what the appointment includes. The salon has advertised introductory grooms for young puppies; confirm current age guidelines and availability before booking. Nail trims are also offered by a separate independent provider at the same salon, so say whether you are looking for Leeah’s grooming or a separate nail-trim visit.",
+      "services": [
+        "Dog haircuts and styling",
+        "Puppy grooming introductions"
+      ],
+      "convenienceText": "Appointments by phone or text. Confirm your package, quote, and arrival instructions with Leeah.",
+      "street": "1619 Beckwith 9th Line",
+      "postalCode": "K7C 0C4",
+      "address": "1619 Beckwith 9th Line, Carleton Place, ON K7C 0C4, Canada",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Leeah%E2%80%99s%20Pet%20Grooming%2C%201619%20Beckwith%209th%20Line%2C%20Carleton%20Place%2C%20ON%20K7C%200C4%2C%20Canada"
+    },
+    {
+      "countryCode": "CA",
+      "updatedAt": "2026-12-07",
+      "id": "kings-cat-grooming-mobile-flin-flon",
+      "title": "Kings Cat Grooming",
+      "category": "Mobile dog and cat groomer",
+      "city": "Flin Flon",
+      "province": "Manitoba",
+      "provinceCode": "MB",
+      "addressHidden": true,
+      "locationModel": "mobile",
+      "phone": "+1 204-923-0228",
+      "phoneRaw": "+12049230228",
+      "email": "kingscatgrooming@gmail.com",
+      "serviceAreas": [
+        "Flin Flon, MB"
+      ],
+      "websiteCrawlStatus": "public_sources_verified",
+      "websiteCrawlSource": "https://flinflononline.com/local-news/926961",
+      "description": "Despite the name, Kings Cat Grooming offers mobile grooming for both dogs and cats in Flin Flon. In a local opening interview, the operators described coming to customers in an equipped grooming van, so this is not a walk-in salon. Call or email to ask whether your address is covered, what grooming options suit your dog, and what access the van needs. Ask for an up-to-date quote and available dates before booking; no fixed salon hours or storefront address are listed here.",
+      "services": [
+        "Mobile dog grooming",
+        "Mobile cat grooming"
+      ],
+      "convenienceText": "Mobile van by appointment; call or email to confirm route coverage and whether the service fits your dog."
+    },
+    {
+      "countryCode": "CA",
+      "updatedAt": "2026-12-07",
+      "id": "spa-glowmore-marche-central-montreal-acadie",
+      "title": "Spa Glowmore – Marché Central",
+      "category": "Dog and cat groomer",
+      "city": "Montréal",
+      "province": "Quebec",
+      "provinceCode": "QC",
+      "phone": "+1 514-243-2353",
+      "phoneRaw": "+15142432353",
+      "website": "https://planimo.ca/spa-glowmore/",
+      "websiteLabel": "Spa Glowmore booking portal",
+      "websiteCrawlStatus": "public_sources_verified",
+      "websiteCrawlSource": "https://www.voofla.com/CA/Montreal/100777172406397/SPA-Glowmore",
+      "description": "Spa Glowmore’s Marché Central grooming salon is inside Pattes et Griffes at 9185 Boulevard de l’Acadie in Montréal. This is not the chain’s Jean-Talon West salon. Spa Glowmore lists bathing and brushing, clipping and scissor styling, breed cuts and nail trims for dogs, alongside cat grooming. Call the Marché Central number or use the shared Planimo portal and confirm which branch the appointment is for. Ask what the groom includes and whether the quote changes with coat condition. The shop’s retail hours are not a groomer’s schedule.",
+      "services": [
+        "Bath and brush",
+        "Dog haircuts and styling",
+        "Breed clips",
+        "Nail trimming",
+        "Cat grooming"
+      ],
+      "convenienceText": "Inside Pattes et Griffes at Marché Central. Call the branch to confirm grooming times or verify the location in Planimo.",
+      "bookingLinks": [
+        {
+          "name": "Open Spa Glowmore booking portal",
+          "url": "https://planimo.ca/spa-glowmore/"
+        }
+      ],
+      "street": "9185 Boulevard de l’Acadie",
+      "postalCode": "H4N 3K1",
+      "address": "9185 Boulevard de l’Acadie, Montréal, QC H4N 3K1, Canada",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Pattes%20et%20Griffes%20March%C3%A9%20Central%2C%209185%20Boulevard%20de%20l%E2%80%99Acadie%2C%20Montr%C3%A9al%2C%20QC%20H4N%203K1%2C%20Canada"
     }
   ]
 }

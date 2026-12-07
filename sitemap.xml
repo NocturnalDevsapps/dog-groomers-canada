@@ -255,6 +255,7 @@
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/brownsburg/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/new-brunswick/campbellton/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/canmore/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/provinces/ontario/carleton-place/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/carstairs/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/castlegar/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/chelmsford/</loc></url>
@@ -321,7 +322,6 @@
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/breslau/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/burk-s-falls/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/caledon/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/provinces/ontario/carleton-place/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/chestermere/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/clinton/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/cobble-hill/</loc></url>
@@ -502,6 +502,7 @@
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/fenwick/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/fergus/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/newfoundland-and-labrador/flatrock/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/provinces/manitoba/flin-flon/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/fonthill/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/fort-erie/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/saskatchewan/fort-qu-appelle/</loc></url>
@@ -897,7 +898,6 @@
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/everett/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/exeter/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/fairview/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/provinces/manitoba/flin-flon/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/new-brunswick/florenceville-bristol/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/new-brunswick/flume-ridge/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/foothills/</loc></url>
@@ -7055,6 +7055,9 @@
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/ottawa/dog-lover-s-playground-ottawa-ottawa-on-071e94af/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/nova-scotia/dartmouth/east-coast-dog-dartmouth-dartmouth-ns-f4704034/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/nova-scotia/dartmouth/corkum-s-clipper-cuts-dartmouth-ns-e4337499/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/groomers/ontario/carleton-place/leeah-s-pet-grooming-carleton-place-on-c06d6c50/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/groomers/manitoba/flin-flon/kings-cat-grooming-flin-flon-mb-d9122e00/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/groomers/quebec/montreal/spa-glowmore-marche-central-montreal-qc-d0f66e0f/</loc></url>
   <url><loc>https://doggroomerscanada.ca/services/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://doggroomerscanada.ca/services/dog-haircuts/</loc></url>
   <url><loc>https://doggroomerscanada.ca/services/nail-trimming/</loc></url>

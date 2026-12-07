@@ -464,7 +464,7 @@ function loadManualListings() {
 
     const phone = clean(item.phone);
     const addressHidden = Boolean(item.addressHidden);
-    const locationModel = item.locationModel === "home_based" ? "home_based" : "";
+    const locationModel = ["home_based", "mobile"].includes(item.locationModel) ? item.locationModel : "";
     const serviceAreas = unique(cleanSignalArray(item.serviceAreas)).slice(0, 12);
     const website = sanitizeBusinessWebsite(clean(item.website));
     const services = unique((Array.isArray(item.services) ? item.services : []).map(clean)).filter(Boolean).slice(0, 8);
@@ -1486,7 +1486,9 @@ function writeListingPages(context) {
         ${listing.addressHidden
           ? listing.locationModel === "home_based"
             ? detailRow("Location", `Home-based grooming in ${esc(listing.city)}, ${esc(listing.provinceCode)}. Ask the business for its appointment address when booking.`)
-            : detailRow("Service area", `Mobile service in ${esc(serviceAreaText || `${listing.city}, ${listing.provinceCode}`)}. No street address is published at the business's request.`)
+            : listing.locationModel === "mobile"
+              ? detailRow("Location", `Mobile grooming in ${esc(listing.city)}, ${esc(listing.provinceCode)}. No walk-in salon is listed.`)
+              : detailRow("Service area", `Mobile service in ${esc(serviceAreaText || `${listing.city}, ${listing.provinceCode}`)}. No street address is published at the business's request.`)
           : `${detailRow("Address", listing.address ? esc(listing.address) : `${esc(listing.city)}, ${esc(listing.province)}`)}
         ${serviceAreaText ? `${detailRow("Service area", esc(serviceAreaText))}\n        ` : ""}${detailRow("Maps", listing.mapsUrl ? `<a data-enquiry-event="directions_click" href="${escAttr(listing.mapsUrl)}" target="_blank" rel="nofollow noopener">Open in Google Maps</a>` : "Map link not listed")}`}
         ${detailRow("Category", esc(listing.category || "Pet groomer"))}
