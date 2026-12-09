@@ -320,6 +320,7 @@ function main() {
   writeListingPages(context);
   writeListingRedirects(context.listingRedirects);
   writeClosedListingNotices(context, exclusions);
+  writeNonGroomingNotices(context, exclusions);
   writeServicePages(context);
   writeCostPages(context);
   writeGuidePages(context);
@@ -1639,6 +1640,26 @@ function writeClosedListingNotices(context, exclusions) {
     if (!activeCity) {
       writePage(context, cityRoute, `Dog grooming in ${entry.city}`, `Browse alternatives to ${entry.city}.`,
         `<section class="page-intro"><div class="wrap"><h1>Dog grooming in ${esc(entry.city)}</h1><p>We have no active listings for this town right now.</p><p><a href="${escAttr(provinceRoute)}">Browse other dog groomers in Ontario</a></p></div></section>`,
+        null, options);
+    }
+  }
+}
+
+function writeNonGroomingNotices(context, exclusions) {
+  const activeCities = new Set(context.cities.map((city) => city.url));
+  const options = { noSitemap: true, robotsContent: "noindex,follow" };
+  for (const entry of exclusions.filter((item) => item.nonGroomingNotice)) {
+    const { cityRoute } = entry.nonGroomingNotice;
+    if (!/^\/provinces\/[a-z-]+\/[a-z-]+\/$/.test(cityRoute) || !activeCities.has(cityRoute)) {
+      throw new Error("Invalid non-grooming listing city route");
+    }
+    for (const route of entry.routes) {
+      if (!/^\/groomers\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(route)) {
+        throw new Error("Invalid non-grooming notice route");
+      }
+      writePage(context, route, `${entry.name} in ${entry.city} | Listing correction`,
+        `${entry.name} in ${entry.city} is a retail pet supply store and does not offer grooming services.`,
+        `<section class="page-intro"><div class="wrap"><h1>${esc(entry.name)} in ${esc(entry.city)}</h1><p>This location is a pet nutrition and supply store. It does not provide grooming services and is no longer listed as a groomer.</p><p><a href="${escAttr(cityRoute)}">Find dog groomers in ${esc(entry.city)}</a></p></div></section>`,
         null, options);
     }
   }

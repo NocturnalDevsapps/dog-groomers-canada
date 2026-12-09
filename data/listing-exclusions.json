@@ -88,6 +88,99 @@
         "cityRoute": "/provinces/ontario/port-rowan/",
         "provinceRoute": "/provinces/ontario/"
       }
+    },
+    {
+      "name": "Healthy Spot Pet Nutrition & Supply",
+      "city": "Vernon",
+      "excludedAt": "2026-12-09",
+      "reason": "The retailer confirmed it does not provide grooming, and the official store information matches this location. Its grooming category is retail products, not a service.",
+      "listingIds": [
+        "c5355d6c"
+      ],
+      "routes": [
+        "/groomers/british-columbia/vernon/healthy-spot-pet-nutrition-and-supply-vernon-bc-c5355d6c/"
+      ],
+      "sourceIds": [
+        "6146165863176479164",
+        "0x537dd891cdc1f785:0x554b9149ed4421bc",
+        "/g/1tdwvccz"
+      ],
+      "websiteHosts": [],
+      "phones": [
+        "2505459000"
+      ],
+      "nameAliases": [
+        "Healthy Spot Pet Nutrition & Supply",
+        "Healthy Spot Pet Nutrition and Supply"
+      ],
+      "cityAliases": [
+        "Vernon"
+      ],
+      "nonGroomingNotice": {
+        "cityRoute": "/provinces/british-columbia/vernon/"
+      }
+    },
+    {
+      "name": "Healthy Spot Pet Nutrition & Supply",
+      "city": "Salmon Arm",
+      "excludedAt": "2026-12-09",
+      "reason": "The retailer confirmed it does not provide grooming, and the official store information matches this location. Its grooming category is retail products, not a service.",
+      "listingIds": [
+        "3a89f1e1"
+      ],
+      "routes": [
+        "/groomers/british-columbia/salmon-arm/healthy-spot-pet-nutrition-and-supply-salmon-arm-bc-3a89f1e1/"
+      ],
+      "sourceIds": [
+        "6403112486049478590",
+        "0x537ef57181440487:0x58dc6ce183d8f7be",
+        "/g/11g1jp148g"
+      ],
+      "websiteHosts": [],
+      "phones": [
+        "2508321966"
+      ],
+      "nameAliases": [
+        "Healthy Spot Pet Nutrition & Supply",
+        "Healthy Spot Pet Nutrition and Supply"
+      ],
+      "cityAliases": [
+        "Salmon Arm"
+      ],
+      "nonGroomingNotice": {
+        "cityRoute": "/provinces/british-columbia/salmon-arm/"
+      }
+    },
+    {
+      "name": "Healthy Spot Pet Nutrition & Supply",
+      "city": "Victoria",
+      "excludedAt": "2026-12-09",
+      "reason": "The retailer confirmed it does not provide grooming, and the official store information matches this location. Its grooming category is retail products, not a service.",
+      "listingIds": [
+        "dc8a967c"
+      ],
+      "routes": [
+        "/groomers/british-columbia/victoria/healthy-spot-pet-nutrition-and-supply-victoria-bc-dc8a967c/"
+      ],
+      "sourceIds": [
+        "8552028295113091945",
+        "0x548f75d9e446608f:0x76aee86c7f4e2b69",
+        "/g/11s2k9mmzg"
+      ],
+      "websiteHosts": [],
+      "phones": [
+        "2503639797"
+      ],
+      "nameAliases": [
+        "Healthy Spot Pet Nutrition & Supply",
+        "Healthy Spot Pet Nutrition and Supply"
+      ],
+      "cityAliases": [
+        "Victoria"
+      ],
+      "nonGroomingNotice": {
+        "cityRoute": "/provinces/british-columbia/victoria/"
+      }
     }
   ]
 }

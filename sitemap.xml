@@ -29,8 +29,8 @@
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/ottawa/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/north-york/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/quebec-city/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/victoria/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://doggroomerscanada.ca/provinces/saskatchewan/regina/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/victoria/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/scarborough/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/saskatchewan/saskatoon/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/kelowna/</loc></url>
@@ -72,10 +72,10 @@
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/milton/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/richmond/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/st-catharines/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/vernon/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/waterloo/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/north-vancouver/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/trois-rivieres/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/vernon/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/airdrie/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/east-york/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/fort-saskatchewan/</loc></url>
@@ -180,7 +180,6 @@
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/saint-georges/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/saint-jerome/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/saint-lin-laurentides/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/salmon-arm/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/simcoe/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/sorel-tracy/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/amherstburg/</loc></url>
@@ -204,6 +203,7 @@
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/saint-sauveur/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/sainte-therese/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/salaberry-de-valleyfield/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/salmon-arm/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/stittsville/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/sylvan-lake/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/thetford-mines/</loc></url>
@@ -5305,7 +5305,6 @@
   <url><loc>https://doggroomerscanada.ca/groomers/quebec/saint-pie/messier-d-isabelle-saint-pie-qc-02fd2d9f/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/british-columbia/maple-ridge/dog-gone-grooming-salon-the-maple-ridge-bc-d6f2023e/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/canada/east-coast-clippers-dog-grooming-canada-ca-a777ffe1/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/groomers/british-columbia/vernon/healthy-spot-pet-nutrition-and-supply-vernon-bc-c5355d6c/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/nova-scotia/dartmouth/paw-palace-pet-grooming-dartmouth-ns-3296018b/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/port-colborne/pet-valu-port-colborne-on-f05bac8b/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/st-catharines/liv-and-groom-st-catharines-on-82c46588/</loc></url>
@@ -6419,7 +6418,6 @@
   <url><loc>https://doggroomerscanada.ca/groomers/british-columbia/new-westminster/canine-lane-dog-daycare-new-westminster-bc-09fcb6fc/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/lindsay/global-pet-foods-lindsay-lindsay-on-7acf0baa/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/canada/pawz-set-go-pet-services-inc-canada-ca-0daf15d6/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/groomers/british-columbia/salmon-arm/healthy-spot-pet-nutrition-and-supply-salmon-arm-bc-3a89f1e1/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/greater-sudbury/pet-food-warehouse-greater-sudbury-on-a63abff7/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/alberta/evansburg/the-dog-ranch-evansburg-ab-34b28754/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/nova-scotia/chester-basin/oceanmark-k-9-resort-chester-basin-ns-cfc49614/</loc></url>
@@ -6465,7 +6463,6 @@
   <url><loc>https://doggroomerscanada.ca/groomers/alberta/fort-saskatchewan/dogtrix-doggy-daycare-and-training-center-inc-fort-saskatchewan-ab-538fa279/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/alberta/edmonton/pet-valu-edmonton-ab-39f13924/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/bolton/global-pet-foods-bolton-on-3814cc5c/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/groomers/british-columbia/victoria/healthy-spot-pet-nutrition-and-supply-victoria-bc-dc8a967c/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/saskatchewan/prince-albert/pet-valu-prince-albert-sk-f92fafef/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/canada/douglas-dog-care-canada-ca-34ec2226/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/nova-scotia/spryfield/pet-valu-spryfield-ns-c65abe1d/</loc></url>
@@ -7095,8 +7092,8 @@
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/ontario/ottawa/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/ontario/north-york/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/quebec/quebec-city/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/british-columbia/victoria/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/saskatchewan/regina/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/british-columbia/victoria/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/ontario/scarborough/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/saskatchewan/saskatoon/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/british-columbia/kelowna/</loc></url>
@@ -7138,10 +7135,10 @@
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/ontario/milton/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/british-columbia/richmond/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/ontario/st-catharines/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/british-columbia/vernon/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/ontario/waterloo/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/british-columbia/north-vancouver/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/quebec/trois-rivieres/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/british-columbia/vernon/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/alberta/airdrie/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/ontario/east-york/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/alberta/fort-saskatchewan/</loc></url>
