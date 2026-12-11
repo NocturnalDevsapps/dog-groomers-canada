@@ -1,6 +1,21 @@
 {
   "images": [
     {
+      "title": "Kamloops Dog Grooming and Spa",
+      "url": "/groomers/british-columbia/kamloops/kamloops-dog-grooming-and-spa-kamloops-bc-022b0806/",
+      "image": "/assets/listing-images/kamloops-dog-grooming-and-spa.jpg",
+      "photoAlts": [
+        "Kamloops Dog Grooming and Spa logo"
+      ],
+      "source": "https://www.kamloopsdoggroomingandspa.ca/",
+      "imageRights": {
+        "status": "owner_permission",
+        "grantedAt": "2026-12-10",
+        "credit": "Kamloops Dog Grooming and Spa",
+        "sourceUrl": "https://www.kamloopsdoggroomingandspa.ca/"
+      }
+    },
+    {
       "title": "Pet Planet Airdrie Dickson Crossing",
       "url": "/groomers/alberta/airdrie/pet-planet-airdrie-dickson-crossing-airdrie-ab-9f16b400/",
       "image": "https://petplanet.ca/cdn/shop/files/hero_banner_PP.jpg?v=1776190564&amp;width=832",

@@ -1,5 +1,38 @@
 {
   "profiles": {
+    "/groomers/british-columbia/kamloops/kamloops-dog-grooming-and-spa-kamloops-bc-022b0806/": {
+      "reviewedAt": "2026-12-11",
+      "sourcePages": [
+        "https://www.kamloopsdoggroomingandspa.ca/"
+      ],
+      "lead": "Kamloops Dog Grooming and Spa is a home-based salon on the North Shore in Kamloops, BC, where Zoe grooms one dog at a time. Visits are by appointment only, Monday to Friday from 9 a.m. to 6 p.m. The salon is closed weekends and statutory holidays. Call or use the booking link on the salon’s website to confirm an appointment before coming in.",
+      "summary": "Choose a bath and brush for a short coat, a bath and tidy for a brush-out and light trimming, or a full groom for an all-over haircut. The salon also offers de-shedding, nail trimming or grinding, ear cleaning and external anal gland expression.",
+      "facts": [
+        {
+          "label": "How to book",
+          "value": "Call 250-819-7847 or use Book Online on the salon’s website. All services, including nail trims, require an appointment.",
+          "sourceUrl": "https://www.kamloopsdoggroomingandspa.ca/"
+        },
+        {
+          "label": "Starting prices for dogs 1–25 lb",
+          "value": "The salon lists bath and brush from $60, bath and tidy from $75, and full grooming from $100. Confirm your quote based on size, coat and the service you need.",
+          "sourceUrl": "https://www.kamloopsdoggroomingandspa.ca/"
+        }
+      ],
+      "services": [
+        "Bath",
+        "Haircut / styling",
+        "Nail trim / grind",
+        "Ear cleaning",
+        "Deshedding",
+        "Anal gland expression"
+      ],
+      "convenience": [
+        "One-on-one appointments",
+        "Appointment only"
+      ],
+      "pricingAvailable": true
+    },
     "/groomers/saskatchewan/regina/hair-of-the-dog-by-syd-regina-sk-f06650ce/": {
       "reviewedAt": "2026-11-26",
       "sourcePages": [
