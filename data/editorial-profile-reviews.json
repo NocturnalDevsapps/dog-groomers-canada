@@ -420,13 +420,15 @@
           "sourceUrl": "https://pawparazzi.ca/pomeranian-double-coat-grooming-vaughan/"
         },
         {
-          "label": "Published starting prices in CAD",
-          "value": "For extra-small dogs, Bath & Brush starts at $40, Bath & Tidy at $65 and Full Deluxe Groom at $85, all plus tax. The salon publishes rates by size and says coat condition and extra work may affect the quote.",
+          "label": "Grooming package prices",
+          "value": "Compare Bath & Brush, Bath & Tidy and Full Deluxe Groom by dog size. Coat condition and extra work can affect the final quote.",
+          "sourceLabel": "View Pawparazzi’s current price list",
           "sourceUrl": "https://pawparazzi.ca/service-price-list/"
         },
         {
           "label": "Dematting and spa add-ons",
-          "value": "The salon lists dematting at $8 per 10 minutes and the Nagayu CO₂ spa add-on at $15–$25, both in CAD plus tax. Check the salon’s current price list before booking.",
+          "value": "Ask how much dematting your dog may need. The Nagayu CO₂ spa add-on is $15–$25 CAD plus tax.",
+          "sourceLabel": "Check current dematting rates",
           "sourceUrl": "https://pawparazzi.ca/service-price-list/"
         },
         {

@@ -774,6 +774,7 @@ function applyEditorialProfileReviews(listings, reviews) {
         label: clean(fact && fact.label).slice(0, 80),
         value: clean(fact && fact.value).slice(0, 500),
         sourceUrl: safeHttpUrl(fact && fact.sourceUrl),
+        sourceLabel: clean(fact && fact.sourceLabel).slice(0, 80),
       }))
       .filter((fact) => fact.label && fact.value && fact.sourceUrl)
       .slice(0, 8);
@@ -4231,7 +4232,7 @@ function editorialProfileReviewSection(listing) {
       (fact) =>
         profileSignalRow(
           fact.label,
-          `${esc(fact.value)} <a class="signal-source-link" href="${escAttr(fact.sourceUrl)}" target="_blank" rel="nofollow noopener">Official source</a>`,
+          `${esc(fact.value)} <a class="signal-source-link" href="${escAttr(fact.sourceUrl)}" target="_blank" rel="nofollow noopener">${esc(fact.sourceLabel || "Official source")}</a>`,
         ),
     )
     .join("");
