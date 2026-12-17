@@ -1,6 +1,21 @@
 {
   "listings": [
     {
+      "url": "/groomers/saskatchewan/saskatoon/head-to-tail-pet-spa-saskatoon-sk-3cdd821e/",
+      "note": "Monday hours corrected to 9 AM to 3 PM. Weekly schedule verified against https://headtotailpetspa.com/contacts/ on December 17, 2026.",
+      "fields": {
+        "hours": [
+          { "day": "Monday", "hours": "9 AM to 3 PM" },
+          { "day": "Tuesday", "hours": "8 AM to 4 PM" },
+          { "day": "Wednesday", "hours": "8 AM to 4 PM" },
+          { "day": "Thursday", "hours": "8 AM to 4 PM" },
+          { "day": "Friday", "hours": "8 AM to 4 PM" },
+          { "day": "Saturday", "hours": "9 AM to 3 PM" },
+          { "day": "Sunday", "hours": "Closed" }
+        ]
+      }
+    },
+    {
       "url": "/groomers/british-columbia/kamloops/kamloops-dog-grooming-and-spa-kamloops-bc-022b0806/",
       "note": "Business supplied the appointment policy, services, contact and weekday hours on December 10, 2026. Official site matches the email and publishes the existing address.",
       "businessSubmission": {
