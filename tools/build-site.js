@@ -646,6 +646,9 @@ function applyListingCorrections(listings, corrections) {
   const usedUrls = new Set(listings.map((listing) => listing.url));
   const allowedFields = [
     "title",
+    "seoTitle",
+    "hoursLabel",
+    "hoursNote",
     "category",
     "address",
     "street",
@@ -682,6 +685,7 @@ function applyListingCorrections(listings, corrections) {
       updates.serviceAreas = unique(cleanSignalArray(fields.serviceAreas)).slice(0, 12);
     }
     if (Object.hasOwn(fields, "services")) updates.services = cleanSignalArray(fields.services);
+    if (fields.priceListUrl) updates.priceListUrl = safeHttpUrl(fields.priceListUrl);
     if (Array.isArray(fields.hours)) {
       updates.hours = fields.hours
         .map((entry) => ({ day: clean(entry.day), hours: clean(entry.hours) }))
@@ -1468,9 +1472,9 @@ function writeListingPages(context) {
           .join("")}</div>${listingImageSourceNote(listing, "photos")}</section>`
       : "";
     const hours = listing.hours.length
-      ? `<section class="section"><h2>Hours listed</h2><ul class="hours-list">${listing.hours
+      ? `<section class="section"><h2>${esc(listing.hoursLabel || "Hours listed")}</h2><ul class="hours-list">${listing.hours
           .map((item) => `<li><strong>${esc(item.day)}</strong><span>${esc(item.hours)}</span></li>`)
-          .join("")}</ul></section>`
+          .join("")}</ul>${listing.hoursNote ? `<p>${esc(listing.hoursNote)}</p>` : ""}</section>`
       : "";
     const profileServices = listingProfileServices(listing);
     const serviceAreaText = listingServiceAreaText(listing);
@@ -1582,7 +1586,7 @@ function writeListingPages(context) {
     writePage(
       context,
       listing.url,
-      `${listing.title} | Dog Grooming in ${listing.city}, ${listing.provinceCode}`,
+      listing.seoTitle || `${listing.title} | Dog Grooming in ${listing.city}, ${listing.provinceCode}`,
       listingMetaDescription(listing),
       body,
       schema,
@@ -4312,7 +4316,9 @@ function listingSpecificSignalsSection(listing) {
   if (listing.websiteBreedExperience && listing.websiteBreedExperience.length) {
     rows.push(profileSignalRow("Breed and coat mentions", `${esc(joinWithAnd(listing.websiteBreedExperience.slice(0, 6)))} <span class="signal-qualifier">mentioned on the business website</span>`));
   }
-  if (listing.websitePricingAvailable) {
+  if (listing.priceListUrl) {
+    rows.push(profileSignalRow("Grooming prices", `<a class="signal-source-link" href="${escAttr(listing.priceListUrl)}" target="_blank" rel="nofollow noopener">View the official grooming price list</a>. Confirm the price for your dog’s coat and chosen services when booking.`));
+  } else if (listing.websitePricingAvailable) {
     const pricingSignal = listing.websiteCrawlStatus === "owner_provided" && listing.offer
       ? "The owner-provided offer includes pricing or discount information. Confirm eligibility, current rates, and package scope directly."
       : "The business website crawl found published grooming price information. Confirm current rates and package scope directly.";

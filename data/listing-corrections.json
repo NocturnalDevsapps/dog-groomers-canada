@@ -1,6 +1,25 @@
 {
   "listings": [
     {
+      "url": "/groomers/ontario/burlington/pets-n-groom-inc-burlington-on-80dc8ea1/",
+      "note": "Store hours verified December 20, 2026 on https://petsngroom.com/index.php/services/ and https://petsngroom.com/index.php/contact-us/. Both list Friday closing at 7 PM. The homepage also shows 6 PM in its weekday summary.",
+      "fields": {
+        "seoTitle": "Pets N Groom Burlington | Grooming Prices & Hours",
+        "priceListUrl": "https://petsngroom.com/index.php/services/",
+        "hoursLabel": "Store hours",
+        "hoursNote": "Grooming appointments may follow a different schedule. The store’s contact page lists a 7 PM Friday closing, but its homepage also says 6 PM. Call to confirm grooming availability or before visiting after 6 PM on Friday.",
+        "hours": [
+          { "day": "Monday", "hours": "9 AM to 6 PM" },
+          { "day": "Tuesday", "hours": "9 AM to 6 PM" },
+          { "day": "Wednesday", "hours": "9 AM to 6 PM" },
+          { "day": "Thursday", "hours": "9 AM to 6 PM" },
+          { "day": "Friday", "hours": "9 AM to 7 PM" },
+          { "day": "Saturday", "hours": "Closed" },
+          { "day": "Sunday", "hours": "Closed" }
+        ]
+      }
+    },
+    {
       "url": "/groomers/saskatchewan/saskatoon/head-to-tail-pet-spa-saskatoon-sk-3cdd821e/",
       "note": "Monday hours corrected to 9 AM to 3 PM. Weekly schedule verified against https://headtotailpetspa.com/contacts/ on December 17, 2026.",
       "fields": {
