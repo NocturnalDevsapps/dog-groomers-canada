@@ -689,6 +689,7 @@ function applyListingCorrections(listings, corrections) {
       updates.serviceAreas = unique(cleanSignalArray(fields.serviceAreas)).slice(0, 12);
     }
     if (Object.hasOwn(fields, "services")) updates.services = cleanSignalArray(fields.services);
+    if (Array.isArray(fields.bookingLinks)) updates.bookingLinks = normalizeBookingLinks(fields.bookingLinks);
     if (fields.priceListUrl) updates.priceListUrl = safeHttpUrl(fields.priceListUrl);
     if (Array.isArray(fields.hours)) {
       updates.hours = fields.hours

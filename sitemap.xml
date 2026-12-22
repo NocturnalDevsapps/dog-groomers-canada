@@ -191,7 +191,6 @@
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/jonquiere/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/kingsville/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/la-prairie/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/langford/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://doggroomerscanada.ca/provinces/nova-scotia/lower-sackville/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/mission/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/morinville/</loc></url>
@@ -222,6 +221,7 @@
   <url><loc>https://doggroomerscanada.ca/provinces/newfoundland-and-labrador/grand-falls-windsor/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/kemptville/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/kenora/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/langford/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/langley-twp/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/lasalle/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/leduc-county/</loc></url>
@@ -664,6 +664,7 @@
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/val-des-sources/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/varna/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/verner/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/view-royal/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/virgil/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/wahnapitae/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/wallaceburg/</loc></url>
@@ -1371,7 +1372,6 @@
   <url><loc>https://doggroomerscanada.ca/provinces/new-brunswick/verret/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/victoria-harbour/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/vienna/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/view-royal/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/viking/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/quebec/vimont/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/vulcan/</loc></url>
@@ -5172,7 +5172,7 @@
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/shelburne/grooming-shoppe-shelburne-on-2391d86b/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/burlington/happy-cuts-dog-grooming-burlington-on-2941a90e/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/british-columbia/creston/happy-hounds-dog-grooming-creston-bc-643dd7c1/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/groomers/british-columbia/langford/haven-paws-grooming-langford-bc-8e3dc6e0/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/groomers/british-columbia/view-royal/haven-paws-grooming-view-royal-bc-8e3dc6e0/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/thunder-bay/heads-n-tails-by-carrie-randle-thunder-bay-on-113f90d0/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/alberta/calgary/heads-n-tails-grooming-btq-calgary-ab-cd24c866/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/ottawa/healthy-hounds-pet-spa-ottawa-on-037c5c10/</loc></url>

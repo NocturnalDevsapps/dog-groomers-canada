@@ -1,6 +1,59 @@
 {
   "listings": [
     {
+      "url": "/groomers/british-columbia/langford/haven-paws-grooming-langford-bc-8e3dc6e0/",
+      "relocate": true,
+      "note": "December 22, 2026 correction signed by Ashlee for Haven Paws Grooming. The Square site identifies Ashlee and lists the same phone as the profile. Its booking menu and contact page disagree about hours, and the booking menu shows a different address. Use the submitted address and four opening periods. BC Address Geocoder matched the civic address at 101 Presley Place, View Royal (parcel point, not unit entrance).",
+      "description": "Haven Paws Grooming is at Unit 4, 101 Presley Place in View Royal, British Columbia. Ashlee offers grooming for dogs and cats. The online booking menu includes baths, nail trims and full grooms. To see available appointments, choose “Book A Groom Now!” on the Haven Paws website. Square may show a different address or schedule, so confirm your appointment time and location with Ashlee before you travel.",
+      "businessSubmission": {
+        "receivedAt": "2026-12-22",
+        "label": "Business-submitted update",
+        "source": "View Royal address, booking site and listed hours supplied by Haven Paws Grooming",
+        "contactCheck": {
+          "sourceUrl": "https://haven-paws-grooming.square.site/contact",
+          "sourceLabel": "Haven Paws contact page",
+          "checkedAt": "2026-12-22",
+          "summary": "The phone number matches the business website. The address and hours here follow the December 22 update."
+        }
+      },
+      "fields": {
+        "address": "Unit 4, 101 Presley Place, View Royal, BC V9B 0S4",
+        "street": "Unit 4, 101 Presley Place",
+        "city": "View Royal",
+        "postalCode": "V9B 0S4",
+        "website": "https://haven-paws-grooming.square.site/",
+        "bookingLinks": [
+          {
+            "name": "Book with Haven Paws Grooming",
+            "url": "https://haven-paws-grooming.square.site/"
+          }
+        ],
+        "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Unit%204%2C%20101%20Presley%20Place%2C%20View%20Royal%2C%20BC%20V9B%200S4%2C%20Canada",
+        "lat": 48.4603081,
+        "lng": -123.4651664,
+        "hoursLabel": "Hours supplied by Haven Paws",
+        "hoursNote": "Haven Paws did not specify hours for Monday, Wednesday or Sunday in its update. Please confirm availability directly.",
+        "hours": [
+          {
+            "day": "Tuesday",
+            "hours": "10 AM to 6 PM"
+          },
+          {
+            "day": "Thursday",
+            "hours": "10 AM to 1 PM"
+          },
+          {
+            "day": "Friday",
+            "hours": "10 AM to 1 PM"
+          },
+          {
+            "day": "Saturday",
+            "hours": "10 AM to 4 PM"
+          }
+        ]
+      }
+    },
+    {
       "url": "/groomers/ontario/bolton/deboer-grooming-supplies-bolton-on-1c46ce80/",
       "note": "Equipment supplier verified December 22, 2026 against the official contact page, help centre and https://www.deboergroomingsupplies.com/about-us.asp. Product categories were incorrectly interpreted as salon services.",
       "description": "Deboer Grooming Supplies sells grooming equipment and supplies in Bolton, Ontario. Its online store carries clippers, replacement blades, scissors, dryers, grooming tables, shampoos and conditioners. You can order online for delivery within Canada or choose pickup at checkout. For help choosing equipment or checking whether an item is in stock, call the Bolton office before you travel.",
