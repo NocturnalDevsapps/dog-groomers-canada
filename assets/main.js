@@ -609,6 +609,19 @@
     });
   }
 
+  // Keep equipment suppliers discoverable by name without mixing them into groomer results.
+  function supplierMatches(index, query, where) {
+    const words = normalizePlace(query).split(" ");
+    const place = normalizePlace(where);
+    return (index.suppliers || []).filter((item) => {
+      const name = normalizePlace(item.title);
+      if (!words.includes(name.split(" ")[0]) && !words.includes("equipment") && !words.includes("supplies")) return false;
+      const locations = [item.city, item.province, item.provinceCode, `${item.city} ${item.provinceCode}`, `${item.city} ${item.province}`].map(normalizePlace);
+      const text = normalizePlace([name, item.category, ...locations].join(" "));
+      return (!place || locations.includes(place)) && words.every((word) => text.includes(word));
+    });
+  }
+
   async function initSearchPage() {
     const mount = $("[data-search-results]");
     if (!mount) return;
@@ -631,11 +644,19 @@
       const useDistance = nearRequested && coords ? coords : null;
       const search = runSearch(index, q, where, { serviceSlug, coords: useDistance, includeNearby: Boolean(useDistance && where) });
       const results = search.results;
-      if (count) count.textContent = search.total === results.length ? `${results.length.toLocaleString()} results` : `${search.total.toLocaleString()} results, showing ${results.length.toLocaleString()}`;
-      const summary = searchSummaryMarkup(results, { query: q, where, service, nearRequested, coords: useDistance, total: search.total });
-      mount.innerHTML = results.length
-        ? `${summary}<div class="listing-stack">${results.map(cardMarkup).join("")}</div>`
-        : `${summary}<div class="empty-state"><h2>No exact matches found</h2><p>Try searching by city, province, service, or business name.</p></div>`;
+      const suppliers = serviceSlug || nearRequested ? [] : supplierMatches(index, q, where);
+      if (suppliers.length) {
+        if (count) count.textContent = `${search.total} groomer results · ${suppliers.length} equipment supplier${suppliers.length === 1 ? "" : "s"}`;
+        const supplierSection = `<section class="info-card" data-suppliers><h2>Grooming equipment suppliers</h2>
+          ${suppliers.map((item) => `<p><a href="${escapeAttr(withBase(item.url))}">${escapeHtml(item.title)}</a> · ${escapeHtml(item.city)}, ${escapeHtml(item.provinceCode)}</p>`).join("")}</section>`;
+        mount.innerHTML = supplierSection + (results.length ? `<div class="listing-stack">${results.map(cardMarkup).join("")}</div>` : "");
+      } else {
+        if (count) count.textContent = search.total === results.length ? `${results.length.toLocaleString()} results` : `${search.total.toLocaleString()} results, showing ${results.length.toLocaleString()}`;
+        const summary = searchSummaryMarkup(results, { query: q, where, service, nearRequested, coords: useDistance, total: search.total });
+        mount.innerHTML = results.length
+          ? `${summary}<div class="listing-stack">${results.map(cardMarkup).join("")}</div>`
+          : `${summary}<div class="empty-state"><h2>No exact matches found</h2><p>Try searching by city, province, service, or business name.</p></div>`;
+      }
       initLocationButtons();
       initImageFallbacks();
       updateShortlistControls();

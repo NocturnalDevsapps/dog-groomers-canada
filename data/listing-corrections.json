@@ -1,6 +1,32 @@
 {
   "listings": [
     {
+      "url": "/groomers/ontario/bolton/deboer-grooming-supplies-bolton-on-1c46ce80/",
+      "note": "Equipment supplier verified December 22, 2026 against the official contact page, help centre and https://www.deboergroomingsupplies.com/about-us.asp. Product categories were incorrectly interpreted as salon services.",
+      "description": "Deboer Grooming Supplies sells grooming equipment and supplies in Bolton, Ontario. Its online store carries clippers, replacement blades, scissors, dryers, grooming tables, shampoos and conditioners. You can order online for delivery within Canada or choose pickup at checkout. For help choosing equipment or checking whether an item is in stock, call the Bolton office before you travel.",
+      "fields": {
+        "seoTitle": "Deboer Grooming Supplies | Grooming Equipment in Bolton, ON",
+        "category": "Grooming equipment supplier",
+        "website": "https://www.deboergroomingsupplies.com/",
+        "street": "68 Healey Rd Unit 9",
+        "address": "68 Healey Rd Unit 9, Bolton, ON L7E 5A4",
+        "phone": "905-857-9565",
+        "phoneRaw": "+19058579565",
+        "email": "sales@deboergroomingsupplies.com",
+        "services": [],
+        "serviceText": ""
+      },
+      "supplier": {
+        "meta": "Find Deboer Grooming Supplies in Bolton, ON. Shop grooming equipment online, check Canadian shipping and pickup options, and contact the Bolton office.",
+        "contactUrl": "https://www.deboergroomingsupplies.com/contact-us.asp",
+        "helpUrl": "https://www.deboergroomingsupplies.com/help",
+        "tollFree": "1-800-787-2036",
+        "officeHours": "Monday to Friday, 8:30 AM to 4 PM Eastern. Closed weekends and statutory holidays.",
+        "ordering": "You can check out as a guest or create an account to track orders and see past purchases. For delivery to a PO box, Deboer ships by Canada Post. Special orders and backordered items may take longer to ship. If you need to change a delivery address, call with your order number before the shipment leaves.",
+        "pickup": "Select pickup at checkout. Deboer may ask for ID when you collect your order. Confirm that your order is ready before heading to Unit 9."
+      }
+    },
+    {
       "url": "/groomers/ontario/burlington/pets-n-groom-inc-burlington-on-80dc8ea1/",
       "note": "Store hours verified December 20, 2026 on https://petsngroom.com/index.php/services/ and https://petsngroom.com/index.php/contact-us/. Both list Friday closing at 7 PM. The homepage also shows 6 PM in its weekday summary.",
       "fields": {

@@ -280,16 +280,20 @@ function main() {
   const enrichedListings = applyThinListingEnrichment(correctedListings.listings, loadThinListingEnrichment());
   const reviewedListings = applyEditorialProfileReviews(enrichedListings, loadEditorialProfileReviews());
   const imageSafeListings = enforceListingImageRights(applyImageOverrides(reviewedListings, loadImageOverrides()));
-  const listings = applyProfileIndexOverrides(
+  const profiles = applyProfileIndexOverrides(
     removeBrokenListingImages(imageSafeListings, loadBrokenImageUrls()),
     loadProfileIndexOverrides(),
   );
+  // Only groomers participate in service, distance, recommendation and count calculations.
+  const listings = profiles.filter((item) => !item.supplier);
+  const suppliers = profiles.filter((item) => item.supplier);
   const provinceGroups = groupProvinces(listings);
   const cityGroups = groupCities(listings);
   const serviceGroups = groupServices(listings);
 
   const context = {
     listings,
+    suppliers,
     provinces: provinceGroups,
     cities: cityGroups,
     services: serviceGroups,
@@ -317,7 +321,7 @@ function main() {
   writeCityIndex(context);
   writeProvincePages(context);
   writeCityPages(context);
-  writeListingPages(context);
+  writeListingPages(context, profiles);
   writeListingRedirects(context.listingRedirects);
   writeClosedListingNotices(context, exclusions);
   writeNonGroomingNotices(context, exclusions);
@@ -694,6 +698,7 @@ function applyListingCorrections(listings, corrections) {
     if (Object.hasOwn(fields, "addressHidden")) updates.addressHidden = fields.addressHidden === true;
 
     let updated = { ...listing, ...updates };
+    if (correction.supplier) updated.supplier = correction.supplier;
     if (updated.addressHidden) {
       updated = {
         ...updated,
@@ -736,7 +741,7 @@ function applyThinListingEnrichment(listings, enrichment) {
   if (!enrichment.size) return listings;
   return listings.map((listing) => {
     const entry = enrichment.get(listing.url);
-    if (!entry || (entry.website && websiteHostname(entry.website) !== websiteHostname(listing.website))) return listing;
+    if (listing.supplier || !entry || (entry.website && websiteHostname(entry.website) !== websiteHostname(listing.website))) return listing;
 
     const sourcePages = unique((Array.isArray(entry.sourcePages) ? entry.sourcePages : []).map(safeHttpUrl).filter(Boolean)).slice(0, 3);
     const updated = {
@@ -1103,6 +1108,9 @@ function writeStaticAssets(context) {
         lat: city.lat,
         lng: city.lng,
       })),
+      suppliers: context.suppliers.map(({ title, url, category, city, province, provinceCode }) => ({
+        title, url, category, city, province, provinceCode,
+      })),
       listings: context.listings.map((listing) => ({
         title: listing.title,
         category: listing.category,
@@ -1379,6 +1387,7 @@ function writeCityPages(context) {
   const costMap = costCityMap(context);
   for (const city of context.cities) {
     const listings = city.topListings;
+    const suppliers = context.suppliers.filter((item) => item.cityUrl === city.url);
     const province = context.provinces.find((item) => item.slug === city.provinceSlug);
     const nearby = nearbyCities(city, context.cities).slice(0, 10);
     const services = cityServices(listings, context.services).slice(0, 8);
@@ -1419,7 +1428,7 @@ function writeCityPages(context) {
               </div>
             </section>
           </main>
-          <aside class="side-panel">
+          <aside class="side-panel">${supplierLinks(suppliers)}
             <div class="info-card">
               <h2>Nearby city pages</h2>
               ${linkList(
@@ -1452,12 +1461,77 @@ function writeCityPages(context) {
   }
 }
 
-function writeListingPages(context) {
+function supplierLinks(suppliers) {
+  if (!suppliers.length) return "";
+  return `<section class="info-card" data-suppliers>
+    <h2>Grooming equipment suppliers</h2>
+    ${suppliers.map((item) => `<p><a href="${escAttr(item.url)}">${esc(item.title)}</a> · ${esc(item.city)}, ${esc(item.provinceCode)}</p>`).join("")}
+  </section>`;
+}
+
+function writeSupplierPage(context, listing, province) {
+  const { supplier, title, url, description, city, cityUrl, website } = listing;
+  const crumbs = [
+    { label: "Home", url: "/" },
+    { label: listing.province, url: province.url },
+    { label: city, url: cityUrl },
+    { label: title, url },
+  ];
+  const body = `
+    <section class="page-intro"><div class="wrap">
+      ${breadcrumbs(crumbs)}
+      <h1>${esc(title)}</h1>
+      <p class="profile-provenance"><span>${esc(listing.category)}</span><span>Official sources checked ${esc(context.contentUpdates[url].date)}</span></p>
+      <p class="lead">${esc(description)}</p>
+      <div class="tag-cloud">
+        <a class="btn btn-primary" href="${escAttr(website)}">Shop grooming equipment</a>
+        <a class="btn btn-light" href="${escAttr(safeHttpUrl(supplier.helpUrl))}">Shipping and pickup details</a>
+      </div>
+    </div></section>
+    <div class="wrap content-layout">
+      <section class="section profile-signals" data-profile-signals>
+        <h2>Bolton office</h2>
+        <dl class="profile-signal-list">
+          ${profileSignalRow("Address", esc(listing.address))}
+          ${profileSignalRow("Office hours", esc(supplier.officeHours))}
+          ${profileSignalRow("Local phone", `<a href="tel:${escAttr(listing.phoneRaw)}">${esc(listing.phone)}</a>`)}
+          ${profileSignalRow("Toll-free orders", `<a href="tel:+${supplier.tollFree.replace(/\D/g, "")}">${esc(supplier.tollFree)}</a>`)}
+          ${profileSignalRow("Email", `<a style="overflow-wrap:anywhere" href="mailto:${escAttr(listing.email)}">${esc(listing.email)}</a>`)}
+        </dl>
+        <a class="link-arrow" href="${escAttr(safeHttpUrl(supplier.contactUrl))}">Official contact page and map</a>
+        <h2>Online orders and Canadian shipping</h2>
+        <p>${esc(supplier.ordering)}</p>
+      </section>
+      <aside class="side-panel">
+        <div class="info-card"><h2>Picking up an order</h2><p>${esc(supplier.pickup)}</p></div>
+        <div class="profile-photo-wrap"><div class="profile-photo">${imageUnavailable(listing, "profile")}</div></div>
+        <div class="info-card"><h2>Looking for a groomer?</h2><a class="link-arrow" href="${escAttr(cityUrl)}">Browse dog groomers in ${esc(city)}</a></div>
+      </aside>
+    </div>`;
+  const store = {
+    "@context": "https://schema.org", "@type": "Store",
+    name: title, description, url: absoluteUrl(url), sameAs: [website],
+    telephone: listing.phoneRaw, email: listing.email,
+    address: {
+      "@type": "PostalAddress", streetAddress: listing.street, addressLocality: city,
+      addressRegion: listing.provinceCode, postalCode: listing.postalCode, addressCountry: "CA",
+    },
+  };
+  writePage(context, url, listing.seoTitle, supplier.meta, body, [breadcrumbSchema(crumbs), store], {
+    bodyAttrs: 'data-content-type="directory-record" data-profile-index-status="index" data-equipment-supplier',
+  });
+}
+
+function writeListingPages(context, profiles) {
   const cityMap = new Map(context.cities.map((city) => [`${city.provinceSlug}/${city.slug}`, city]));
   const costMap = costCityMap(context);
-  for (const listing of context.listings) {
+  for (const listing of profiles) {
     const city = cityMap.get(`${listing.provinceSlug}/${listing.citySlug}`);
     const province = context.provinces.find((item) => item.slug === listing.provinceSlug);
+    if (listing.supplier) {
+      writeSupplierPage(context, listing, province);
+      continue;
+    }
     const related = relatedListings(listing, context.listings).slice(0, 6);
     const correctionUrl = correctionMailto(listing);
     const photoPermissionUrl = photoPermissionMailto(listing);
@@ -2176,7 +2250,12 @@ function cityCostLocalNotes(city) {
 }
 
 function costCityPages(context) {
-  return context.cities.filter((city) => city.count >= CITY_COST_MIN_LISTINGS).slice(0, CITY_COST_PAGE_LIMIT);
+  const eligible = context.cities.filter((city) => city.count >= CITY_COST_MIN_LISTINGS);
+  const pages = eligible.slice(0, CITY_COST_PAGE_LIMIT);
+  // Preserve Bolton’s published cost guide after the supplier correction moved it below the cutoff.
+  const bolton = eligible.find((city) => costCityKey(city) === "ontario/bolton");
+  if (bolton && !pages.includes(bolton)) pages[pages.length - 1] = bolton;
+  return pages;
 }
 
 function costCityMap(context) {
@@ -3085,7 +3164,7 @@ function writeSitemap(context) {
     <section class="section"><div class="wrap"><h2>Dog grooming guide pages</h2><ul class="link-list">${guideLinks}</ul></div></section>
     <section class="section"><div class="wrap"><h2>Dog grooming tool pages</h2><ul class="link-list">${toolLinks}</ul></div></section>
     <section class="section"><div class="wrap"><h2>City pages</h2><ul class="link-list">${cityLinks}</ul></div></section>
-    <section class="section"><div class="wrap"><h2>Dog groomer profile pages</h2><ul class="link-list">${listingLinks}</ul></div></section>`;
+    <section class="section"><div class="wrap">${supplierLinks(context.suppliers)}<h2>Dog groomer profile pages</h2><ul class="link-list">${listingLinks}</ul></div></section>`;
   writePage(context, "/sitemap/", "HTML Sitemap | Dog Groomers Canada", "HTML sitemap for Dog Groomers Canada with crawlable dog grooming links by province, city, service, guide, grooming tool, near me page, and groomer profile.", body, breadcrumbSchema([{ label: "Home", url: "/" }, { label: "Sitemap", url: "/sitemap/" }]));
 
   const urls = context.pages

@@ -257,7 +257,8 @@ function getLocalBusinessSchema(html) {
     try {
       const value = JSON.parse(match[1]);
       const candidates = Array.isArray(value) ? value : [value];
-      const schema = candidates.find((item) => item && item["@type"] === "LocalBusiness");
+      const businessType = html.includes("data-equipment-supplier") ? "Store" : "LocalBusiness";
+      const schema = candidates.find((item) => item && item["@type"] === businessType);
       if (schema) return schema;
     } catch (error) {
       return null;

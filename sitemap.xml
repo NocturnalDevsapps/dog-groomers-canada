@@ -133,7 +133,6 @@
   <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/williams-lake/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/ajax/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/belleville/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/provinces/ontario/bolton/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/newfoundland-and-labrador/conception-bay-south/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/cornwall/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/british-columbia/fort-st-john/</loc></url>
@@ -153,6 +152,7 @@
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/woodbridge/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/alliston/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/nova-scotia/bedford/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/provinces/ontario/bolton/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/huntsville/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/ontario/kanata/</loc></url>
   <url><loc>https://doggroomerscanada.ca/provinces/alberta/leduc/</loc></url>
@@ -2713,7 +2713,7 @@
   <url><loc>https://doggroomerscanada.ca/groomers/alberta/calgary/bowdog-canine-specialists-calgary-ab-170ba79f/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/waterloo/alli-s-paws-pet-grooming-waterloo-on-ba183182/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/ottawa/central-bark-ottawa-on-fcf2ca2a/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/groomers/ontario/bolton/deboer-grooming-supplies-bolton-on-1c46ce80/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/groomers/ontario/bolton/deboer-grooming-supplies-bolton-on-1c46ce80/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://doggroomerscanada.ca/groomers/british-columbia/victoria/kinetic-pet-grooming-and-day-care-victoria-bc-ff5601db/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/quebec/gatineau/123-sarah-toilettage-gatineau-qc-e13ab456/</loc></url>
   <url><loc>https://doggroomerscanada.ca/groomers/ontario/aurora/c-and-d-pet-studio-aurora-aurora-on-8ec95bc5/</loc></url>
@@ -7196,8 +7196,8 @@
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/british-columbia/williams-lake/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/ontario/ajax/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/ontario/belleville/</loc></url>
-  <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/ontario/bolton/</loc></url>
   <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/newfoundland-and-labrador/conception-bay-south/</loc></url>
+  <url><loc>https://doggroomerscanada.ca/dog-grooming-cost/ontario/bolton/</loc></url>
   <url><loc>https://doggroomerscanada.ca/guides/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://doggroomerscanada.ca/guides/techniques/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://doggroomerscanada.ca/guides/seasonal-care/</loc></url>

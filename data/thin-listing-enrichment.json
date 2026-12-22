@@ -21129,30 +21129,6 @@
       "researchMethod": "direct_html",
       "crawledAt": "2026-07-28"
     },
-    "/groomers/ontario/bolton/deboer-grooming-supplies-bolton-on-1c46ce80/": {
-      "businessName": "Deboer Grooming Supplies",
-      "website": "http://www.deboergroomingsupplies.com/",
-      "sourcePages": [
-        "https://www.deboergroomingsupplies.com/",
-        "https://www.deboergroomingsupplies.com/groomerpricingform.asp",
-        "https://www.deboergroomingsupplies.com/c/aaronco~grooming-books/b1c16/"
-      ],
-      "services": [
-        "Bath or bath-and-brush",
-        "Nail trim or grinding",
-        "De-matting",
-        "Cat grooming"
-      ],
-      "convenience": [],
-      "credentials": [],
-      "breedExperience": [],
-      "pricingAvailable": false,
-      "bookingLinks": [],
-      "websiteLocation": "",
-      "crawlStatus": "official_website_enriched",
-      "researchMethod": "direct_html",
-      "crawledAt": "2026-07-28"
-    },
     "/groomers/ontario/bolton/petsmart-grooming-bolton-on-08595c00/": {
       "businessName": "PetSmart Grooming",
       "website": "https://stores.petsmart.ca/on/bolton/bolton/grooming",
