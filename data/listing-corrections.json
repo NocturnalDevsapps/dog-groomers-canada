@@ -1,6 +1,54 @@
 {
   "listings": [
     {
+      "url": "/groomers/ontario/tecumseh/posh-pooch-grooming-co-tecumseh-on-0a4162e4/",
+      "note": "Alex’s December 22, 2026 update came from the salon email published at https://www.poshpoochgroomingco.com/. The public phone, address and Google Maps place match this Tecumseh record. The website identifies the salon as based in Tecumseh and gives Lakeshore in the footer. Keep its existing map address and route. Windsor is served by the salon. Use appointment availability instead of old clock times.",
+      "description": "Posh Pooch Grooming Co offers one-on-one dog grooming at 284 East Pike Creek Road. The salon, also known as Posh Pooch Grooming Collective, serves Lakeshore, Windsor and surrounding Essex County communities. The groomers use compassionate handling and tailor each visit to the dog’s needs. Their continuing education focuses on canine behaviour and skin and coat health. Appointments are available seven days a week, including weekends, early mornings and late evenings.",
+      "businessSubmission": {
+        "receivedAt": "2026-12-22",
+        "label": "Business-submitted update",
+        "source": "Salon specialties, appointment availability, communities served and four photos supplied by Posh Pooch Grooming Co",
+        "contactCheck": {
+          "sourceUrl": "https://www.poshpoochgroomingco.com/meet-our-team",
+          "sourceLabel": "Meet the team",
+          "checkedAt": "2026-12-22",
+          "summary": "The salon’s website lists the same phone number and email and identifies Alex as owner and lead groomer."
+        },
+        "services": [
+          "One-on-one grooming for dogs of all breeds, sizes and life stages",
+          "Puppy introductions and grooming for senior dogs",
+          "Grooming for large and giant breeds",
+          "Doodle grooming, breed-specific pet trims and hand stripping",
+          "Grooming rehabilitation for nervous or sensitive dogs"
+        ],
+        "bookingNotes": [
+          {
+            "title": "Puppies and sensitive dogs",
+            "text": "Tell the team how your dog responds to touch, water and dryers. Ask how they can introduce each step at a pace your dog can manage."
+          },
+          {
+            "title": "Coat care and trims",
+            "text": "Describe your dog’s coat and the finish you want. Ask whether hand stripping, a breed-specific trim or a shorter cut would suit the coat and your home care routine."
+          },
+          {
+            "title": "Large and senior dogs",
+            "text": "Mention any difficulty standing or climbing steps when you book so the groomer can plan for your dog’s comfort and mobility."
+          }
+        ]
+      },
+      "fields": {
+        "email": "poshpoochgroomingco@gmail.com",
+        "locationModel": "salon",
+        "serviceAreas": [
+          "Lakeshore",
+          "Windsor"
+        ],
+        "hours": [],
+        "hoursLabel": "Appointments",
+        "hoursNote": "Seven days a week by appointment. Weekend, early morning and late evening appointments are available. Contact the salon to confirm a time."
+      }
+    },
+    {
       "url": "/groomers/british-columbia/langford/haven-paws-grooming-langford-bc-8e3dc6e0/",
       "relocate": true,
       "note": "December 22, 2026 correction signed by Ashlee for Haven Paws Grooming. The Square site identifies Ashlee and lists the same phone as the profile. Its booking menu and contact page disagree about hours, and the booking menu shows a different address. Use the submitted address and four opening periods. BC Address Geocoder matched the civic address at 101 Presley Place, View Royal (parcel point, not unit entrance).",

@@ -1,6 +1,30 @@
 {
   "images": [
     {
+      "title": "Posh Pooch Grooming Co",
+      "url": "/groomers/ontario/tecumseh/posh-pooch-grooming-co-tecumseh-on-0a4162e4/",
+      "image": "/assets/listings/posh-pooch-grooming-co/tan-dog-blue-bow.webp",
+      "photos": [
+        "/assets/listings/posh-pooch-grooming-co/tan-dog-blue-bow.webp",
+        "/assets/listings/posh-pooch-grooming-co/grey-dog-pink-bows.webp",
+        "/assets/listings/posh-pooch-grooming-co/tricolour-dog-red-tie.webp",
+        "/assets/listings/posh-pooch-grooming-co/groomer-and-dog.webp"
+      ],
+      "photoAlts": [
+        "Tan dog with a blue topknot bow sitting on a grooming table",
+        "Grey and white dog with pink bows beside its ears",
+        "Tricolour dog wearing a red tie after grooming",
+        "Groomer gently supporting a black and white dog in a bathing tub"
+      ],
+      "source": "Owner-supplied photos from Posh Pooch Grooming Co",
+      "imageRights": {
+        "status": "owner_permission",
+        "grantedAt": "2026-12-22",
+        "credit": "Photos supplied by Posh Pooch Grooming Co."
+      },
+      "permissionReference": "The salon confirmed ownership or permission and authorized all four attachments for this profile and related directory cards in its December 22, 2026 email."
+    },
+    {
       "title": "Kamloops Dog Grooming and Spa",
       "url": "/groomers/british-columbia/kamloops/kamloops-dog-grooming-and-spa-kamloops-bc-022b0806/",
       "image": "/assets/listing-images/kamloops-dog-grooming-and-spa.jpg",

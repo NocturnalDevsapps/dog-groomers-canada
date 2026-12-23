@@ -652,6 +652,7 @@ function applyListingCorrections(listings, corrections) {
     "title",
     "seoTitle",
     "hoursLabel",
+    "locationModel",
     "hoursNote",
     "category",
     "address",
@@ -1572,7 +1573,8 @@ function writeListingPages(context, profiles) {
               : detailRow("Service area", `Mobile service in ${esc(serviceAreaText || `${listing.city}, ${listing.provinceCode}`)}. No street address is published at the business's request.`)
           : `${detailRow("Address", listing.address ? esc(listing.address) : `${esc(listing.city)}, ${esc(listing.province)}`)}
         ${serviceAreaText ? `${detailRow("Service area", esc(serviceAreaText))}\n        ` : ""}${detailRow("Maps", listing.mapsUrl ? `<a data-enquiry-event="directions_click" href="${escAttr(listing.mapsUrl)}" target="_blank" rel="nofollow noopener">Open in Google Maps</a>` : "Map link not listed")}`}
-        ${detailRow("Category", esc(listing.category || "Pet groomer"))}
+        ${detailRow("Category", esc(listing.category || "Pet groomer"))}${!listing.hours.length && listing.hoursNote ? `
+        ${detailRow(listing.hoursLabel || "Availability", esc(listing.hoursNote))}` : ""}
         ${detailRow("Status", listing.temporarilyClosed ? "Temporarily closed in source data" : !listing.phone && listing.email ? "Email business to confirm current availability" : "Call business to confirm current availability")}
       </dl>`;
 
@@ -4434,7 +4436,7 @@ function listingSpecificSignalsSection(listing) {
   }
   if (listing.serviceAreas && listing.serviceAreas.length) {
     rows.push(profileSignalRow(
-      "Mobile service area",
+      listing.locationModel === "salon" ? "Communities served" : "Mobile service area",
       `${esc(listingServiceAreaText(listing))} <span class="signal-qualifier">supplied directly by the business</span>`,
     ));
   }
@@ -4855,7 +4857,7 @@ function cityMetaDescription(city) {
 
 function listingMetaDescription(listing) {
   const pieces = [`${shortText(listing.title, 54)} dog grooming in ${listing.city}, ${listing.provinceCode}`];
-  if (listing.serviceAreas && listing.serviceAreas.length) pieces.push(`mobile service in ${listingServiceAreaText(listing)}`);
+  if (listing.serviceAreas && listing.serviceAreas.length) pieces.push(`${listing.locationModel === "salon" ? "Serving" : "mobile service in"} ${listingServiceAreaText(listing)}`);
   if (listing.rating && listing.reviews) pieces.push(`${listing.rating.toFixed(1)} stars from ${countLabel(listing.reviews, "review")}`);
   if (listing.offer) pieces.push(listing.offer.title);
   if (listing.services.length) pieces.push(listing.services.slice(0, 2).join(" and "));
@@ -5411,7 +5413,7 @@ function buildListingDescription(listing) {
     `${listing.title} is listed as ${indefiniteArticle(category)} ${category} in ${profileLocationText(listing)}${locationDetail}`,
   ];
   if (listing.serviceAreas && listing.serviceAreas.length) {
-    pieces.push(`The business reports a mobile service area covering ${listingServiceAreaText(listing)}`);
+    pieces.push(`The business ${listing.locationModel === "salon" ? "serves" : "reports a mobile service area covering"} ${listingServiceAreaText(listing)}`);
   }
   if (listing.rating) {
     pieces.push(`The public listing snapshot reports a ${listing.rating.toFixed(1)} star rating${listing.reviews ? ` from ${countLabel(listing.reviews, "review")}` : ""}`);
