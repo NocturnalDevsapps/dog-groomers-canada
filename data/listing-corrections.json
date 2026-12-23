@@ -1,6 +1,39 @@
 {
   "listings": [
     {
+      "url": "/groomers/saskatchewan/regina/lynn-professional-grooming-supplies-regina-sk-3d0b75a0/",
+      "note": "Verified December 23, 2026 at https://lynnprofessional.com/about/, /contact-us/, /shipping, /policies/, /wholesale-registration/ and /frequently-asked-questions/. The Regina address is a warehouse. Customer service hours are for calls. Zoom Zoom Groom is a separate salon. Product categories are not salon services.",
+      "description": "LYNN Professional Grooming Supplies sells tools and coat care products to professional groomers through its online store. The company also offers education for groomers. Its catalogue includes clippers, blades, shears, dryers and grooming tables. Customers can shop at retail or apply for a wholesale account. LYNN lists 218 4th Avenue East in Regina as its warehouse and return address. Zoom Zoom Groom operates as a separate salon.",
+      "fields": {
+        "seoTitle": "LYNN Professional Grooming Supplies | Grooming Equipment in Regina, SK",
+        "category": "Grooming equipment supplier",
+        "website": "https://lynnprofessional.com/",
+        "street": "218 4th Avenue East",
+        "address": "218 4th Avenue East, Regina, SK S4N 4Z6",
+        "phone": "1-866-266-2543",
+        "phoneRaw": "+18662662543",
+        "email": "info@lynnprofessional.com",
+        "services": [],
+        "serviceText": "",
+        "hours": []
+      },
+      "supplier": {
+        "meta": "Shop grooming equipment and supplies from LYNN Professional in Regina, SK. Find wholesale registration, shipping details and customer service contacts.",
+        "contactUrl": "https://lynnprofessional.com/contact-us/",
+        "contactLabel": "Contact LYNN Professional",
+        "helpUrl": "https://lynnprofessional.com/shipping",
+        "helpLabel": "Shipping information",
+        "locationLabel": "Warehouse and returns",
+        "hoursLabel": "Phone support",
+        "officeHours": "Monday to Friday, 9 AM to 4 PM Saskatchewan time.",
+        "wholesaleUrl": "https://lynnprofessional.com/wholesale-registration/",
+        "ordering": "For wholesale access, sign in or create an account, then complete the wholesale registration form. Shipping estimates depend on the weight of the order and its destination. Large items such as grooming tables and some dryers may be excluded from free shipping. Check the carrier’s confirmation email for your tracking number.",
+        "returns": "Contact LYNN with your invoice number to request a return authorization before sending anything back. Some items, including blades and shears, have return restrictions. Check the policy for your item before shipping it.",
+        "policyUrl": "https://lynnprofessional.com/policies/",
+        "aboutUrl": "https://lynnprofessional.com/about/"
+      }
+    },
+    {
       "url": "/groomers/ontario/tecumseh/posh-pooch-grooming-co-tecumseh-on-0a4162e4/",
       "note": "Alex’s December 22, 2026 update came from the salon email published at https://www.poshpoochgroomingco.com/. The public phone, address and Google Maps place match this Tecumseh record. The website identifies the salon as based in Tecumseh and gives Lakeshore in the footer. Keep its existing map address and route. Windsor is served by the salon. Use appointment availability instead of old clock times.",
       "description": "Posh Pooch Grooming Co offers one-on-one dog grooming at 284 East Pike Creek Road. The salon, also known as Posh Pooch Grooming Collective, serves Lakeshore, Windsor and surrounding Essex County communities. The groomers use compassionate handling and tailor each visit to the dog’s needs. Their continuing education focuses on canine behaviour and skin and coat health. Appointments are available seven days a week, including weekends, early mornings and late evenings.",

@@ -1487,25 +1487,29 @@ function writeSupplierPage(context, listing, province) {
       <p class="lead">${esc(description)}</p>
       <div class="tag-cloud">
         <a class="btn btn-primary" href="${escAttr(website)}">Shop grooming equipment</a>
-        <a class="btn btn-light" href="${escAttr(safeHttpUrl(supplier.helpUrl))}">Shipping and pickup details</a>
+        <a class="btn btn-light" href="${escAttr(safeHttpUrl(supplier.helpUrl))}">${esc(supplier.helpLabel || "Shipping and pickup details")}</a>${supplier.wholesaleUrl ? `
+        <a class="btn btn-light" href="${escAttr(safeHttpUrl(supplier.wholesaleUrl))}">Wholesale registration</a>` : ""}
       </div>
     </div></section>
     <div class="wrap content-layout">
       <section class="section profile-signals" data-profile-signals>
-        <h2>Bolton office</h2>
+        <h2>${esc(city)} ${supplier.locationLabel ? "warehouse" : "office"}</h2>
         <dl class="profile-signal-list">
-          ${profileSignalRow("Address", esc(listing.address))}
-          ${profileSignalRow("Office hours", esc(supplier.officeHours))}
-          ${profileSignalRow("Local phone", `<a href="tel:${escAttr(listing.phoneRaw)}">${esc(listing.phone)}</a>`)}
-          ${profileSignalRow("Toll-free orders", `<a href="tel:+${supplier.tollFree.replace(/\D/g, "")}">${esc(supplier.tollFree)}</a>`)}
+          ${profileSignalRow(supplier.locationLabel || "Address", esc(listing.address))}
+          ${profileSignalRow(supplier.hoursLabel || "Office hours", esc(supplier.officeHours))}
+          ${profileSignalRow(supplier.tollFree ? "Local phone" : "Phone", `<a href="tel:${escAttr(listing.phoneRaw)}">${esc(listing.phone)}</a>`)}${supplier.tollFree ? `
+          ${profileSignalRow("Toll-free orders", `<a href="tel:+${supplier.tollFree.replace(/\D/g, "")}">${esc(supplier.tollFree)}</a>`)}` : ""}
           ${profileSignalRow("Email", `<a style="overflow-wrap:anywhere" href="mailto:${escAttr(listing.email)}">${esc(listing.email)}</a>`)}
         </dl>
-        <a class="link-arrow" href="${escAttr(safeHttpUrl(supplier.contactUrl))}">Official contact page and map</a>
+        <a class="link-arrow" href="${escAttr(safeHttpUrl(supplier.contactUrl))}">${esc(supplier.contactLabel || "Official contact page and map")}</a>
         <h2>Online orders and Canadian shipping</h2>
-        <p>${esc(supplier.ordering)}</p>
+        <p>${esc(supplier.ordering)}</p>${supplier.aboutUrl ? `
+        <a class="link-arrow" href="${escAttr(safeHttpUrl(supplier.aboutUrl))}">About ${esc(title)}</a>` : ""}
       </section>
       <aside class="side-panel">
-        <div class="info-card"><h2>Picking up an order</h2><p>${esc(supplier.pickup)}</p></div>
+        ${supplier.returns
+          ? `<div class="info-card"><h2>Returning equipment</h2><p>${esc(supplier.returns)}</p><a class="link-arrow" href="${escAttr(safeHttpUrl(supplier.policyUrl))}">Return policy</a></div>`
+          : `<div class="info-card"><h2>Picking up an order</h2><p>${esc(supplier.pickup)}</p></div>`}
         <div class="profile-photo-wrap"><div class="profile-photo">${imageUnavailable(listing, "profile")}</div></div>
         <div class="info-card"><h2>Looking for a groomer?</h2><a class="link-arrow" href="${escAttr(cityUrl)}">Browse dog groomers in ${esc(city)}</a></div>
       </aside>
