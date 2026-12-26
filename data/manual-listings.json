@@ -1,6 +1,71 @@
 {
   "listings": [
     {
+      "id": "pawz-n-polish-ontario-mobile",
+      "title": "Pawz n Polish",
+      "category": "Mobile dog groomer",
+      "city": "Hamilton",
+      "provinceCode": "ON",
+      "addressHidden": true,
+      "locationModel": "mobile",
+      "includeServiceAreaCities": true,
+      "serviceAreas": [
+        "Oakville",
+        "Burlington",
+        "Milton",
+        "Waterdown",
+        "Ancaster",
+        "Hamilton",
+        "Mississauga"
+      ],
+      "phone": "+1 289-809-7840",
+      "website": "https://pawznpolish.com/ontario/",
+      "bookingLinks": [
+        {
+          "name": "Request an Ontario appointment",
+          "url": "https://pawznpolish.com/book-now-ontario/"
+        }
+      ],
+      "services": [
+        "Mobile dog grooming",
+        "Full groom with haircut",
+        "Bath",
+        "Paw and nail care"
+      ],
+      "description": "Pawz n Polish brings a mobile grooming van to homes in Oakville, Burlington, Milton, Waterdown, Ancaster, Hamilton and Mississauga. Your dog stays in the van with the groomer for a one-on-one appointment. The van carries its own water and power, so you don’t need to provide a hose or an electrical outlet. Choose a full groom, a bath, or paw and nail care. Use the Ontario booking page or call to check when the van can visit your neighbourhood.",
+      "businessSubmission": {
+        "receivedAt": "2026-12-26",
+        "label": "Business-submitted listing",
+        "source": "The Ontario mobile service submitted its coverage area, phone number and services",
+        "contactCheck": {
+          "sourceUrl": "https://pawznpolish.com/ontario/",
+          "sourceLabel": "Pawz n Polish Ontario",
+          "checkedAt": "2026-12-26",
+          "summary": "The Ontario website confirms the phone number, all seven communities and the van’s independent water and power supply."
+        },
+        "services": [
+          "Full grooming",
+          "Bath",
+          "Paw and nail care"
+        ],
+        "bookingNotes": [
+          {
+            "title": "Plan the visit",
+            "text": "Give the groomer your neighbourhood and ask about the next available route and parking space for the van."
+          },
+          {
+            "title": "Choose a service",
+            "text": "Describe your dog’s coat, size and last groom. Ask whether a bath or a full groom suits your dog and what the quote includes."
+          },
+          {
+            "title": "Prepare your dog",
+            "text": "Mention any sensitivities to noise, drying or paw handling. Ask how to introduce your dog to the van before the session starts."
+          }
+        ]
+      },
+      "updatedAt": "2026-12-26"
+    },
+    {
       "id": "hair-of-the-dog-by-syd-regina",
       "title": "Hair of the Dog by Syd",
       "category": "Dog groomer",

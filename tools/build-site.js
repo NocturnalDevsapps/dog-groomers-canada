@@ -547,6 +547,7 @@ function loadManualListings() {
       serviceAreas,
       addressHidden,
       locationModel,
+      includeServiceAreaCities: item.includeServiceAreaCities === true && addressHidden && locationModel === "mobile",
       keepIndexed: false,
       offer,
       temporarilyClosed: Boolean(item.temporarilyClosed),
@@ -986,7 +987,6 @@ function groupProvinces(listings) {
         slug: listing.provinceSlug,
         url: listing.provinceSlug === "canada" ? "/provinces/" : `/provinces/${listing.provinceSlug}/`,
         listings: [],
-        cities: new Map(),
         lat: 0,
         lng: 0,
         geoCount: 0,
@@ -994,24 +994,6 @@ function groupProvinces(listings) {
     }
     const group = map.get(listing.provinceSlug);
     group.listings.push(listing);
-    if (listing.city && listing.city !== "Canada") {
-      const cityKey = listing.citySlug;
-      if (!group.cities.has(cityKey)) {
-        group.cities.set(cityKey, {
-          city: listing.city,
-          slug: listing.citySlug,
-          province: listing.province,
-          provinceCode: listing.provinceCode,
-          provinceSlug: listing.provinceSlug,
-          url: `/provinces/${listing.provinceSlug}/${listing.citySlug}/`,
-          listings: [],
-          lat: 0,
-          lng: 0,
-          geoCount: 0,
-        });
-      }
-      group.cities.get(cityKey).listings.push(listing);
-    }
     if (Number.isFinite(listing.lat) && Number.isFinite(listing.lng)) {
       group.lat += listing.lat;
       group.lng += listing.lng;
@@ -1025,33 +1007,42 @@ function groupProvinces(listings) {
       count: group.listings.length,
       lat: group.geoCount ? group.lat / group.geoCount : null,
       lng: group.geoCount ? group.lng / group.geoCount : null,
-      cities: [...group.cities.values()].map(finalizeCity).sort((a, b) => b.count - a.count || a.city.localeCompare(b.city)),
+      cities: groupCities(group.listings),
       topListings: group.listings.slice().sort(sortListings).slice(0, 12),
     }))
     .filter((group) => group.slug !== "canada")
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
+// Only opted-in mobile profiles appear beyond their primary browse city.
+// Keep the original record and URL in every group so regional totals stay unique.
+function browseCities(listing) {
+  if (!listing.includeServiceAreaCities) return [{ city: listing.city, slug: listing.citySlug, url: listing.cityUrl }];
+  return uniqueBy([listing.city, ...listing.serviceAreas].map((city) => {
+    const slug = slugify(city);
+    return { city, slug, url: `/provinces/${listing.provinceSlug}/${slug}/` };
+  }), (area) => area.slug);
+}
+
 function groupCities(listings) {
   const map = new Map();
   for (const listing of listings) {
     if (listing.provinceSlug === "canada" || !listing.city || listing.city === "Canada") continue;
-    const key = `${listing.provinceSlug}/${listing.citySlug}`;
-    if (!map.has(key)) {
-      map.set(key, {
-        city: listing.city,
-        slug: listing.citySlug,
-        province: listing.province,
-        provinceCode: listing.provinceCode,
-        provinceSlug: listing.provinceSlug,
-        url: `/provinces/${listing.provinceSlug}/${listing.citySlug}/`,
-        listings: [],
-        lat: 0,
-        lng: 0,
-        geoCount: 0,
-      });
+    for (const area of browseCities(listing)) {
+      if (!map.has(area.url)) {
+        map.set(area.url, {
+          ...area,
+          province: listing.province,
+          provinceCode: listing.provinceCode,
+          provinceSlug: listing.provinceSlug,
+          listings: [],
+          lat: 0,
+          lng: 0,
+          geoCount: 0,
+        });
+      }
+      map.get(area.url).listings.push(listing);
     }
-    map.get(key).listings.push(listing);
   }
 
   return [...map.values()].map(finalizeCity).sort((a, b) => b.count - a.count || a.city.localeCompare(b.city));
@@ -1128,6 +1119,7 @@ function writeStaticAssets(context) {
         lat: listing.lat,
         lng: listing.lng,
         serviceAreas: listing.serviceAreas,
+        ...(listing.includeServiceAreaCities ? { includeServiceAreaCities: true } : {}),
         image: listing.image,
         fallbackImage: sameBusinessFallbackImage(listing),
         imageSource: listing.imageSource || "",
@@ -1391,8 +1383,14 @@ function writeCityPages(context) {
     const listings = city.topListings;
     const suppliers = context.suppliers.filter((item) => item.cityUrl === city.url);
     const province = context.provinces.find((item) => item.slug === city.provinceSlug);
-    const nearby = nearbyCities(city, context.cities).slice(0, 10);
-    const services = cityServices(listings, context.services).slice(0, 8);
+    const mobileOnly = listings.every((item) => item.includeServiceAreaCities);
+    const coverage = mobileOnly ? new Set(listings.flatMap(browseCities).map((area) => area.url)) : null;
+    const nearby = mobileOnly
+      ? context.cities.filter((area) => area.url !== city.url && coverage.has(area.url))
+      : nearbyCities(city, context.cities).slice(0, 10);
+    const localServices = cityServices(listings, context.services);
+    const services = localServices.filter((service, index) => index < 8 ||
+      (service.slug === "mobile-dog-grooming" && listings.some((item) => item.includeServiceAreaCities)));
     const body = `
       <section class="page-intro">
         <div class="wrap">
@@ -1403,7 +1401,9 @@ function writeCityPages(context) {
             { label: city.city },
           ])}
           <h1 class="city-title">Dog Grooming in ${esc(city.city)}, ${esc(city.provinceCode)}</h1>
-          <p class="lead">Compare ${countLabel(city.count, "dog grooming business", "dog grooming businesses")} in ${esc(city.city)}, ${esc(city.province)}. Find dog groomers near you with ratings, contact details, websites, services, hours, maps, and profile pages before booking.</p>
+          <p class="lead">${mobileOnly
+            ? `Mobile dog grooming is available at your home in ${esc(city.city)}, ${esc(city.province)}. Check the service area and contact the groomer to find out when the van visits your neighbourhood.`
+            : `Compare ${countLabel(city.count, "dog grooming business", "dog grooming businesses")} in ${esc(city.city)}, ${esc(city.province)}. Find dog groomers near you with ratings, contact details, websites, services, hours, maps, and profile pages before booking.`}</p>
           ${searchPanel("compact")}
         </div>
       </section>
@@ -1416,7 +1416,7 @@ function writeCityPages(context) {
             </div>
             ${cityComparison(city.url, context.localReviews)}
             <div class="listing-stack" data-city-listings>${listings.map((item) => listingCard(item)).join("")}</div>
-            ${cityQualitySection(city, services, nearby)}
+            ${cityQualitySection(city, services, nearby, mobileOnly)}
             ${cityServicePlannerSection(city, services)}
             ${citySeasonalCareSection(city)}
             ${cityBookingQuestionsSection(city, services, province, costMap)}
@@ -1432,7 +1432,7 @@ function writeCityPages(context) {
           </main>
           <aside class="side-panel">${supplierLinks(suppliers)}
             <div class="info-card">
-              <h2>Nearby city pages</h2>
+              <h2>${mobileOnly ? "Other cities served" : "Nearby city pages"}</h2>
               ${linkList(
                 nearby,
                 (item) => item.url,
@@ -1573,7 +1573,9 @@ function writeListingPages(context, profiles) {
           ? listing.locationModel === "home_based"
             ? detailRow("Location", `Home-based grooming in ${esc(listing.city)}, ${esc(listing.provinceCode)}. Ask the business for its appointment address when booking.`)
             : listing.locationModel === "mobile"
-              ? detailRow("Location", `Mobile grooming in ${esc(listing.city)}, ${esc(listing.provinceCode)}. No walk-in salon is listed.`)
+              ? detailRow("Location", listing.includeServiceAreaCities
+                ? `Mobile appointments at your home in ${esc(listing.province)}. No walk-in salon.`
+                : `Mobile grooming in ${esc(listing.city)}, ${esc(listing.provinceCode)}. No walk-in salon is listed.`)
               : detailRow("Service area", `Mobile service in ${esc(serviceAreaText || `${listing.city}, ${listing.provinceCode}`)}. No street address is published at the business's request.`)
           : `${detailRow("Address", listing.address ? esc(listing.address) : `${esc(listing.city)}, ${esc(listing.province)}`)}
         ${serviceAreaText ? `${detailRow("Service area", esc(serviceAreaText))}\n        ` : ""}${detailRow("Maps", listing.mapsUrl ? `<a data-enquiry-event="directions_click" href="${escAttr(listing.mapsUrl)}" target="_blank" rel="nofollow noopener">Open in Google Maps</a>` : "Map link not listed")}`}
@@ -1667,7 +1669,9 @@ function writeListingPages(context, profiles) {
     writePage(
       context,
       listing.url,
-      listing.seoTitle || `${listing.title} | Dog Grooming in ${listing.city}, ${listing.provinceCode}`,
+      listing.seoTitle || (listing.includeServiceAreaCities
+        ? `${listing.title} | Mobile Dog Grooming in ${listing.city} & Area, ${listing.provinceCode}`
+        : `${listing.title} | Dog Grooming in ${listing.city}, ${listing.provinceCode}`),
       listingMetaDescription(listing),
       body,
       schema,
@@ -1778,7 +1782,8 @@ function writeServicePages(context) {
   writePage(context, "/services/", "Dog Grooming Services in Canada | Dog Groomers Canada", "Dog grooming services in Canada: compare haircuts, nail trims, puppy grooming, bath and brush, de-shedding, mobile grooming, and local groomers.", indexBody, breadcrumbSchema([{ label: "Home", url: "/" }, { label: "Services", url: "/services/" }]));
 
   for (const service of context.services) {
-    const top = service.listings.slice(0, 80);
+    const top = service.listings.filter((item, index) => index < 80 ||
+      (service.slug === "mobile-dog-grooming" && item.includeServiceAreaCities));
     const provinceCounts = countBy(service.listings, (item) => item.province).slice(0, 12);
     const body = `
       <section class="page-intro">
@@ -2754,7 +2759,7 @@ function mobileDogGroomingNearMeBody(context, service) {
   ).slice(0, 12);
   const phoneCount = service.listings.filter((item) => item.phone).length;
   const websiteCount = service.listings.filter((item) => item.website).length;
-  const cityCount = new Set(service.listings.map((item) => item.cityUrl).filter(Boolean)).size;
+  const cityCount = new Set(service.listings.flatMap(browseCities).map((area) => area.url).filter(Boolean)).size;
   return `
     <section class="page-intro">
       <div class="wrap">
@@ -3327,7 +3332,7 @@ function listingCard(item, compact = false) {
     <a class="listing-image" href="${item.url}">${item.image ? `<img src="${escAttr(item.image)}" alt="${escAttr(listingImageAlt(item, "card"))}" loading="lazy" referrerpolicy="no-referrer"${listingImageRightsAttr(item)}${sameBusinessFallbackImage(item) ? ` data-fallback-image="${escAttr(sameBusinessFallbackImage(item))}" data-fallback-alt="${escAttr(listingImageAlt(item, "card"))}"` : ""}>` : imageUnavailable(item)}</a>
     <div class="listing-body">
       <h3><a class="listing-title" href="${item.url}">${esc(item.title)}</a></h3>
-      <div class="meta-line">${ratingLine(item)}<span>${esc(item.city)}, ${esc(item.provinceCode)}</span></div>
+      <div class="meta-line">${ratingLine(item)}<span>${item.includeServiceAreaCities ? `Mobile service in ${esc(listingServiceAreaText(item))}` : `${esc(item.city)}, ${esc(item.provinceCode)}`}</span></div>
       ${item.address ? `<p class="address">${pinIconInline()} ${esc(item.address)}</p>` : ""}
       ${item.services.length ? `<p class="services">${esc(item.services.slice(0, 4).join(" · "))}</p>` : ""}
     </div>
@@ -4096,8 +4101,8 @@ function localServiceSearchUrl(city, service) {
 function serviceTopCities(service, context, limit = 24) {
   const cityMap = new Map(context.cities.map((city) => [city.url, city]));
   const counts = new Map();
-  for (const listing of service.listings) {
-    const city = cityMap.get(listing.cityUrl);
+  for (const area of service.listings.flatMap(browseCities)) {
+    const city = cityMap.get(area.url);
     if (!city || city.city === "Canada") continue;
     const existing = counts.get(city.url) || { ...city, serviceCount: 0 };
     existing.serviceCount += 1;
@@ -4354,7 +4359,7 @@ function directoryMethodSection(context) {
     </section>`;
 }
 
-function cityQualitySection(city, services, nearby) {
+function cityQualitySection(city, services, nearby, mobileOnly) {
   const withPhones = city.listings.filter((item) => item.phone).length;
   const withWebsites = city.listings.filter((item) => item.website).length;
   const withHours = city.listings.filter((item) => item.hours.length).length;
@@ -4366,7 +4371,9 @@ function cityQualitySection(city, services, nearby) {
       <div class="grid-3">
         <div class="info-card"><h3>Contact coverage</h3><p>Phone number listed: ${withPhones.toLocaleString()} of ${city.count.toLocaleString()}. Website listed: ${withWebsites.toLocaleString()} of ${city.count.toLocaleString()}.</p></div>
         <div class="info-card"><h3>Services mentioned</h3><p>Services mentioned on this page include ${esc(serviceText)}. Ask the groomer what is included, what costs extra, and whether your dog's coat needs a consultation.</p></div>
-        <div class="info-card"><h3>Hours and nearby options</h3><p>${countLabel(withHours, "listing")} ${withHours === 1 ? "includes" : "include"} hours in the source data. Nearby pages to compare include ${esc(nearbyText)}.</p></div>
+        ${mobileOnly
+          ? '<div class="info-card"><h3>Mobile appointments</h3><p>Confirm route availability, the arrival window and parking before booking.</p></div>'
+          : `<div class="info-card"><h3>Hours and nearby options</h3><p>${countLabel(withHours, "listing")} ${withHours === 1 ? "includes" : "include"} hours in the source data. Nearby pages to compare include ${esc(nearbyText)}.</p></div>`}
       </div>
     </section>`;
 }
@@ -4643,7 +4650,9 @@ function profileQuestionsSection(listing) {
   const serviceSlugs = listingServiceSlugs(listing);
   const serviceQuestions = serviceSlugs.flatMap(bookingQuestionsForService);
   const questions = unique([
-    `Are you currently accepting new dogs in ${listing.city}, and how soon is your next full-groom appointment?`,
+    listing.includeServiceAreaCities
+      ? "When will the van next be in my neighbourhood, and where can it park?"
+      : `Are you currently accepting new dogs in ${listing.city}, and how soon is your next full-groom appointment?`,
     `For my dog's size and coat, what is included in the quote from ${listing.title}?`,
     "What add-ons or coat conditions could change the price after you see the dog?",
     "How do you handle anxious dogs, senior dogs, puppies, or dogs that need breaks?",
@@ -4854,12 +4863,18 @@ function provinceMetaDescription(province) {
 }
 
 function cityMetaDescription(city) {
+  if (city.listings.every((item) => item.includeServiceAreaCities)) {
+    return metaDescription(`Find mobile dog grooming in ${city.city}, ${city.provinceCode}. Check van service areas, grooming options and appointment links.`);
+  }
   return metaDescription(
     `Dog grooming in ${city.city}, ${city.provinceCode}: compare ${city.count.toLocaleString()} dog groomers near you by rating, service, phone, website, hours, map, and profile.`,
   );
 }
 
 function listingMetaDescription(listing) {
+  if (listing.includeServiceAreaCities) {
+    return metaDescription(`${listing.title} offers mobile dog grooming in ${listingServiceAreaText(listing)}. Check services and request a visit.`);
+  }
   const pieces = [`${shortText(listing.title, 54)} dog grooming in ${listing.city}, ${listing.provinceCode}`];
   if (listing.serviceAreas && listing.serviceAreas.length) pieces.push(`${listing.locationModel === "salon" ? "Serving" : "mobile service in"} ${listingServiceAreaText(listing)}`);
   if (listing.rating && listing.reviews) pieces.push(`${listing.rating.toFixed(1)} stars from ${countLabel(listing.reviews, "review")}`);

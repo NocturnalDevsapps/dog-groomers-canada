@@ -72,7 +72,8 @@
 
   function listingSearchHaystack(item, serviceTerms) {
     const serviceText = (item.serviceSlugs || []).map((slug) => serviceTerms.get(slug) || slug.replace(/-/g, " ")).join(" ");
-    return normalizeText(`${item.title} ${item.category || ""} ${item.services.join(" ")} ${serviceText} ${item.city} ${item.province} ${item.provinceCode || ""}`);
+    const areas = item.includeServiceAreaCities ? `${item.serviceAreas.join(" ")} ${item.title.replace(/\s+/g, "")}` : "";
+    return normalizeText(`${areas} ${item.title} ${item.category || ""} ${item.services.join(" ")} ${serviceText} ${item.city} ${item.province} ${item.provinceCode || ""}`);
   }
 
   function haversineKm(a, b) {
@@ -149,7 +150,16 @@
   }
 
   function listingMatchesCity(item, city) {
-    return normalizePlace(item.city) === normalizePlace(city.city) && normalizePlace(item.provinceCode || item.province) === normalizePlace(city.provinceCode || city.province);
+    if (normalizePlace(item.provinceCode || item.province) !== normalizePlace(city.provinceCode || city.province)) return false;
+    const name = normalizePlace(city.city);
+    return normalizePlace(item.city) === name ||
+      (item.includeServiceAreaCities && item.serviceAreas.some((area) => normalizePlace(area) === name));
+  }
+
+  function cardLocation(item) {
+    return item.includeServiceAreaCities
+      ? `Mobile service in ${escapeHtml(item.serviceAreas.join(", "))}`
+      : `${escapeHtml(item.city)}, ${escapeHtml(item.provinceCode || item.province)}`;
   }
 
   function resultsUrl(url) {
@@ -252,7 +262,7 @@
       <a class="listing-image" href="${escapeAttr(withBase(item.url))}">${imageMarkup(item)}</a>
       <div class="listing-body">
         <h3><a class="listing-title" href="${escapeAttr(withBase(item.url))}">${escapeHtml(item.title)}</a></h3>
-        <div class="meta-line">${ratingMarkup(item)}<span>${escapeHtml(item.city)}, ${escapeHtml(item.provinceCode || item.province)}</span>${distance}</div>
+        <div class="meta-line">${ratingMarkup(item)}<span>${cardLocation(item)}</span>${distance}</div>
         ${item.address ? `<p class="address">${pinIcon()} ${escapeHtml(item.address)}</p>` : ""}
         ${serviceText}
       </div>
@@ -306,7 +316,7 @@
     const rating = item.rating ? `${Number(item.rating).toFixed(1)} from ${Number(item.reviews || 0).toLocaleString()} ${Number(item.reviews || 0) === 1 ? "review" : "reviews"}` : "Rating not listed";
     return `<article class="shortlist-item">
       <div class="shortlist-item-head">
-        <div><h3><a href="${escapeAttr(withBase(item.url))}">${escapeHtml(item.title)}</a></h3><p>${escapeHtml(item.city)}, ${escapeHtml(item.provinceCode || item.province)} · ${escapeHtml(rating)}</p></div>
+        <div><h3><a href="${escapeAttr(withBase(item.url))}">${escapeHtml(item.title)}</a></h3><p>${cardLocation(item)} · ${escapeHtml(rating)}</p></div>
         <button class="shortlist-remove" type="button" data-shortlist-remove="${escapeAttr(item.url)}" aria-label="Remove ${escapeAttr(item.title)} from saved groomers">Remove</button>
       </div>
       <p class="shortlist-services">${escapeHtml(services)}</p>
